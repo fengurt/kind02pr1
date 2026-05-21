@@ -1,0 +1,357 @@
+{
+  "brand": {
+    "product": "KiND.PRers",
+    "org": "KiND.PRers",
+    "tier": "Alpine 指挥",
+    "mandate": "当前任务",
+    "mandateTitle": "全球服务连续性"
+  },
+  "nav": {
+    "mandate": "指挥",
+    "commandCenter": "指挥中心",
+    "playbooks": "剧本",
+    "crisisCenter": "危机响应",
+    "intelligence": "叙事情报",
+    "brandVoice": "利益相关方声线",
+    "workflow": "执行编排",
+    "frameworks": "框架",
+    "methodology": "公关方法论",
+    "roster": "数字团队",
+    "support": "支持",
+    "archive": "归档",
+    "newSimulation": "启动剧本",
+    "deployAgent": "部署代理",
+    "brandZones": "品牌专区"
+  },
+  "playbook": {
+    "title": "公关卓越闭环",
+    "subtitle": "高价值传播任务的端到端指挥流程",
+    "steps": {
+      "detect": { "label": "侦测", "desc": "信号分诊与叙事速度" },
+      "frame": { "label": "定框", "desc": "SCCT 与声誉框架" },
+      "formulate": { "label": "构辞", "desc": "信息架构与声线" },
+      "clear": { "label": "审定", "desc": "高管与法务审批" },
+      "deploy": { "label": "发布", "desc": "多渠道协同发布" }
+    },
+    "continue": "进入{{step}}",
+    "currentPhase": "第 {{n}} / 5 阶段"
+  },
+  "scenarios": {
+    "title": "高价值场景",
+    "subtitle": "董事会级公关任务，预置代理协同",
+    "crisis": {
+      "title": "危机指挥",
+      "desc": "DEFCON 分诊、暂缓声明、黄金一小时内利益相关方升级。",
+      "value": "黄金一小时"
+    },
+    "narrative": {
+      "title": "叙事作战室",
+      "desc": "话语图谱、竞品放大侦测、协议触发。",
+      "value": "实时"
+    },
+    "executive": {
+      "title": "高管权威",
+      "desc": "C 套件声学校准、共情映射、权威而不傲慢。",
+      "value": "C 套件"
+    },
+    "reputation": {
+      "title": "声誉防御",
+      "desc": "从 intake 到法务审定再到受控分发的多代理流水线。",
+      "value": "端到端"
+    }
+  },
+  "command": {
+    "title": "指挥中心",
+    "subtitle": "当前任务态势感知——情绪、代理与剧本就绪度。",
+    "readiness": "剧本就绪度",
+    "readinessScore": "87%",
+    "activeMandate": "任务状态",
+    "mandateStatus": "DEFCON 2 — 危机响应",
+    "nextAction": "建议下一步",
+    "nextActionDesc": "在暂缓声明审定前完成利益相关方图谱。",
+    "goTo": "打开剧本"
+  },
+  "stakeholders": {
+    "title": "利益相关方矩阵",
+    "subtitle": "按影响力 × 紧迫度排序（对齐 SCCT）",
+    "tiers": {
+      "board": "董事会与投资者",
+      "media": "一线媒体",
+      "regulators": "监管与政策",
+      "public": "公众与社交"
+    },
+    "impact": { "critical": "关键", "high": "高", "medium": "中" }
+  },
+  "actions": {
+    "filter": "筛选",
+    "deployNewAgent": "部署代理",
+    "intervene": "介入",
+    "reviewWork": "审阅草稿",
+    "viewLogs": "审计轨迹",
+    "notifications": "警报",
+    "settings": "设置",
+    "approve": "批准发布",
+    "simulate": "运行模拟"
+  },
+  "teamHub": {
+    "title": "数字团队",
+    "subtitle": "当前任务下的专业代理配置。",
+    "globalSentiment": "声誉指数",
+    "sentimentDelta": "较基线 +2.4%",
+    "avgResponse": "响应延迟",
+    "responseTarget": "SLA < 2 秒",
+    "activeOperations": "实时运营",
+    "crisisMitigation": "危机缓解",
+    "contentGeneration": "叙事起草",
+    "mediaMonitoring": "信号监测",
+    "active": "{{count}} 个进行中",
+    "infinite": "常驻",
+    "crisisBanner": "危机协议已激活",
+    "deployAgentTitle": "部署专家",
+    "deployAgentDesc": "从 KiND.PRers 能力库指派数字员工。",
+    "health": "运行正常",
+    "currentTask": "当前任务",
+    "agents": {
+      "aria": {
+        "name": "Aria",
+        "role": "危机负责人",
+        "tier": "一级",
+        "task": "中和平台 X 供应链叙事；暂缓声明 v3 待审定。"
+      },
+      "bastian": {
+        "name": "Bastian",
+        "role": "叙事架构师",
+        "badge": "声线",
+        "task": "Q3 韧性信息变体——董事会版 vs 公众版。"
+      },
+      "chloe": {
+        "name": "Chloe",
+        "role": "信号分析师",
+        "badge": "情报",
+        "task": "扫描 14,200 信源；欧盟行业媒体竞品放大已标记。"
+      }
+    }
+  },
+  "crisis": {
+    "title": "危机响应剧本",
+    "subtitle": "黄金一小时：分诊 → 利益相关方 → 暂缓声明 → 受控发布。",
+    "incident": "活跃事件 — 全球服务中断",
+    "defcon": "DEFCON 2",
+    "goldenHour": "黄金一小时",
+    "timeRemaining": "剩余 42 分钟",
+    "sentimentIndex": "公众情绪",
+    "liveFeed": "信号流",
+    "recommendedActions": "优先行动",
+    "draftStatement": "起草暂缓声明",
+    "escalateLegal": "法务合规审阅",
+    "pauseCampaigns": "暂停付费放大",
+    "checklist": {
+      "triage": "事件分诊完成",
+      "stakeholders": "利益相关方图谱已验证",
+      "holding": "暂缓声明已起草",
+      "approval": "高管审定待批"
+    },
+    "feedItems": {
+      "item1": "一线媒体：欧盟服务中断——叙事速度 +340%。",
+      "item2": "高管话题：情绪混合 −62%；疑似机器人放大。",
+      "item3": "竞品行业媒体：将中断框定为系统性可靠性问题。"
+    }
+  },
+  "workflow": {
+    "title": "执行编排器",
+    "subtitle": "多代理流水线，含法务关卡与分渠道分发。",
+    "pipeline": "活跃流水线 — 声誉防御",
+    "stage": "关卡 {{n}}",
+    "stages": {
+      "intake": "接收与分类",
+      "draft": "叙事起草",
+      "review": "高管 + 法务",
+      "publish": "受控分发"
+    },
+    "status": { "running": "进行中", "queued": "等待中", "complete": "已通过" }
+  },
+  "brandVoice": {
+    "title": "利益相关方声线实验室",
+    "subtitle": "对外发布前按受众层级校准语气。",
+    "audience": "目标受众",
+    "audiences": { "board": "董事会", "media": "媒体", "public": "公众" },
+    "toneMatrix": "声线校准",
+    "axes": {
+      "formal": "正式",
+      "casual": "亲和",
+      "bold": "果断",
+      "restrained": "克制"
+    },
+    "preview": "草稿预览",
+    "sampleDraft": "我们正以完全运营透明的方式恢复各区域完整服务。经核实的进展将每小时更新，直至问题解决。",
+    "principle": "极致清晰——每句一个事实，不作推测。"
+  },
+  "intelligence": {
+    "title": "叙事情报",
+    "subtitle": "全球媒体生态中的话语拓扑、叙事速度与协议触发。",
+    "volume": "话语量",
+    "velocity": "叙事速度",
+    "risk": "声誉风险",
+    "activate": "激活协议",
+    "protocols": {
+      "resilience": "韧性协议",
+      "transparency": "透明循环",
+      "silence": "战略沉默"
+    },
+    "protocolDesc": {
+      "resilience": "承认损害、承诺补救、展示结构性改变。",
+      "transparency": "每 60 分钟事实节奏；不推测；单一真相源。",
+      "silence": "法务审定前不予置评；避免被动回应。"
+    }
+  },
+  "methodology": {
+    "title": "公关方法论库",
+    "subtitle": "声誉压力下的董事会级传播标准框架。",
+    "pillar": "支柱 {{n}}",
+    "pillars": {
+      "clarity": "极致清晰",
+      "empathy": "利益相关方共情",
+      "authority": "高管权威"
+    },
+    "frameworks": {
+      "scct": "情境危机传播理论",
+      "resilience": "韧性协议",
+      "transparency": "透明循环",
+      "silence": "战略沉默"
+    },
+    "frameworkDesc": {
+      "scct": "按危机类型匹配策略：受害者、意外、可预防。",
+      "resilience": "通过问责与可见补救修复信任。",
+      "transparency": "受控事实发布；杜绝猜测空间。",
+      "silence": "事实不全时保持纪律性沉默。"
+    },
+    "score": "框架对齐度"
+  },
+  "brands": {
+    "zoneTitle": "品牌专区",
+    "zoneSubtitle": "按品牌隔离的指挥环境——数字专家、方法论与 Skill Agent。",
+    "enterZone": "进入专区",
+    "zoneOne": "第一专区",
+    "voyah": {
+      "name": "岚图 VOYAH",
+      "tagline": "淡 · 静 · 雅 — 新豪华中式智能出行",
+      "dna": "淡静雅",
+      "hubTitle": "岚图品牌指挥台",
+      "hubSubtitle": "数字 CBO、三大叙事框架与加密 Skill Agent，服务董事会级公关。",
+      "tabs": {
+        "overview": "总览",
+        "experts": "数字专家",
+        "methodology": "方法论",
+        "skill": "Skill Agent"
+      },
+      "overview": {
+        "brandSoul": "品牌灵魂（静态基座）",
+        "frameworks": "三大叙事框架",
+        "invoke": "唤醒 Agent",
+        "openCbo": "进入品牌发声工作台"
+      },
+      "experts": {
+        "title": "数字专家分身",
+        "subtitle": "映射框架 A/B/C 与 CBO 总控的专业代理。",
+        "deploy": "唤醒",
+        "standby": "待命",
+        "openCboStudio": "进入 CBO 发声工作台"
+      },
+      "methodology": {
+        "title": "岚图公关方法论",
+        "subtitle": "源自 Skill MD 结构化文档——成稿前必须选定框架。",
+        "steps": "步骤",
+        "guardrails": "红线",
+        "dynamicVars": "动态变量（必填投喂）"
+      },
+      "skill": {
+        "title": "Skill Agent 调用",
+        "subtitle": "固化框架 × 流动变量。成稿质量取决于 Prompt 投喂完整度。",
+        "publicView": "前端安全视图",
+        "encrypted": "加密载荷",
+        "decrypt": "解码结构",
+        "fullArchive": "操盘手完整档案",
+        "downloadFull": "下载 SKILL.full.md",
+        "maskedNote": "前端已脱敏：案例细节、竞品指涉与完整 Prompt 正文已隐藏。",
+        "checklistTitle": "起飞检查清单",
+        "promptBuilder": "Prompt 构建器",
+        "copyPrompt": "复制模板",
+        "runtimeTitle": "运行逻辑",
+        "variableDimensions": "三维投喂",
+        "agentPackHint": "完整 Agent Skill 包（系统提示词 + 操盘手册 + 投喂模板）见仓库目录："
+      }
+    }
+  },
+  "language": { "label": "语言" },
+  "voyahCbo": {
+    "pageTitle": "岚图品牌发声 · 数字 CBO",
+    "pageSubtitle": "框架 A/B/C 不变 · TableAI API 驱动成稿 · Key 仅存本机浏览器。",
+    "backToHub": "岚图品牌指挥台",
+    "status": "数字员工在线",
+    "role": "首席数字品牌公关战略官",
+    "openSettings": "TableAI API 配置",
+    "keyConfigured": "已配置 API Key",
+    "keyMissing": "请配置 API Key",
+    "frameworkSection": "叙事框架",
+    "inputsSection": "动态变量投喂",
+    "required": "必填",
+    "generate": "生成品牌文案",
+    "generating": "生成中…",
+    "stop": "停止",
+    "outputTitle": "成稿输出",
+    "outputEmpty": "选择框架、填齐动态变量、配置 TableAI API Key 后点击生成。",
+    "loadingHint": "战略官正在按所选框架与变量撰写…",
+    "charCount": "{{count}} 字",
+    "copy": "复制",
+    "copied": "已复制",
+    "wordsUnit": "字",
+    "frameworks": {
+      "A": {
+        "title": "框架 A · 产品痛点击穿法",
+        "desc": "上市/配置/预售 — 情感破冰 → 技术隐喻 → 微观数据 → 价值升华"
+      },
+      "B": {
+        "title": "框架 B · 体系防守反击法",
+        "desc": "价格战/碰瓷/里程碑 — 高位立论 → 体系降维 → 硬核肌肉 → 安全感"
+      },
+      "C": {
+        "title": "框架 C · 大国智造宏大叙事法",
+        "desc": "政商大会/海外车展 — 国家队定调 → 战略解析 → 文化出海"
+      }
+    },
+    "fields": {
+      "target": "撰写目标",
+      "wordCount": "字数",
+      "context": "时事与行业语境",
+      "insight": "客户洞察与 UGC",
+      "data": "产品数据与战报"
+    },
+    "hints": {
+      "context": "宏观新闻、竞品动作、政策风向 — 禁止捏造。",
+      "insight": "NPS、焦点小组、社媒舆情、经销商反馈。",
+      "data": "参数、测试、销量 — 仅使用您提供的真实数据。"
+    },
+    "placeholders": {
+      "target": "如：公众号长文 · 新闻稿 · CEO 演讲稿",
+      "context": "本周行业与舆论语境…",
+      "insight": "最新受众洞察…",
+      "data": "车型、配置、经核实的工程数据…"
+    },
+    "errors": {
+      "target": "请填写撰写目标。",
+      "context": "请填写时事语境。",
+      "insight": "请填写客户洞察。",
+      "data": "请填写产品战报。",
+      "apiKey": "请打开 TableAI API 配置并填入 Key（联系管理员获取）。"
+    },
+    "settings": {
+      "title": "TableAI API",
+      "contactAdmin": "请联系管理员获取 TableAI API Key。",
+      "apiKey": "TableAI API Key",
+      "apiKeyPlaceholder": "粘贴 Key",
+      "save": "保存",
+      "saved": "已保存",
+      "close": "关闭"
+    }
+  }
+}

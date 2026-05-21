@@ -1,0 +1,28 @@
+{
+  "id": "voyah-digital-cbo",
+  "version": "1.1.0",
+  "name": "岚图首席数字品牌公关战略官",
+  "nameEn": "VOYAH Digital CBO",
+  "brand": "voyah",
+  "language": "zh-CN",
+  "activationPhrase": "岚图首席数字公关战略官已就位，请提供您的公关撰稿需求与最新的动态事实依据。",
+  "platforms": ["cursor", "coze", "dify", "gpt", "kimi", "wenxin", "claude"],
+  "files": {
+    "systemPrompt": "system-prompt.md",
+    "operatorHandbook": "operator-handbook.md",
+    "userTemplate": "templates/user-request-template.md",
+    "example": "examples/prompt-feed-example.md",
+    "skillCursor": "SKILL.md"
+  },
+  "frameworks": [
+    { "id": "A", "name": "产品痛点击穿法", "useCases": ["新车上市", "配置解读", "预售战报"] },
+    { "id": "B", "name": "体系防守反击法", "useCases": ["行业价格战", "竞品碰瓷", "企业里程碑"] },
+    { "id": "C", "name": "大国智造宏大叙事法", "useCases": ["政商大会", "海外车展", "战略发布"] }
+  ],
+  "requiredInputs": [
+    { "id": "macro_context", "label": "宏观时事与行业语境", "required": true },
+    { "id": "customer_insight", "label": "客户洞察与真实反馈", "required": true },
+    { "id": "product_micro_data", "label": "产品微观数据/战报", "required": true }
+  ],
+  "guardrails": ["no_slang", "no_competitor_smear", "no_hallucinated_specs", "safety_first"]
+}

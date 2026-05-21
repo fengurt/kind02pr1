@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PR Digital Team Hub - AETHER PR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#e5bdb7",
+                        "on-primary-fixed": "#410000",
+                        "on-secondary-container": "#636263",
+                        "on-secondary-fixed": "#1b1b1c",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdad5",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#5c403b",
+                        "secondary": "#5f5e5f",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "tertiary": "#565858",
+                        "on-primary-container": "#fff1ef",
+                        "inverse-primary": "#ffb4a8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#efeded",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#e5e2e3",
+                        "surface-dim": "#dbdad9",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "secondary-container": "#e2dfe0",
+                        "primary-container": "#d52b1e",
+                        "surface": "#fbf9f8",
+                        "inverse-surface": "#303031",
+                        "on-primary-fixed-variant": "#930001",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "outline": "#906f6a",
+                        "on-background": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#474647",
+                        "tertiary-container": "#6e7070",
+                        "surface-container-high": "#e9e8e7",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#f4f4f4",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e4e2e2",
+                        "tertiary-fixed": "#e2e2e2",
+                        "background": "#fbf9f8",
+                        "primary": "#b10806",
+                        "surface-tint": "#bc160e",
+                        "secondary-fixed-dim": "#c8c6c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "editorial-md": ["Newsreader"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "800" }],
+                        "editorial-md": ["20px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for grid layout */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e5e2e3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c6c6c7;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col md:flex-row">
+<!-- Top Navigation (Mobile) / Side Navigation (Desktop) Shared Concept -->
+<!-- The prompt implies a dashboard environment, so we use the SideNavBar for desktop and TopNavBar for mobile. -->
+<!-- Mobile Top Navigation -->
+<nav class="md:hidden flex justify-between items-center h-16 px-margin-mobile w-full sticky top-0 z-50 bg-surface dark:bg-surface-dim border-b border-secondary-container dark:border-on-surface-variant">
+<div class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-primary dark:text-primary-fixed">
+            AETHER PR
+        </div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-95" data-icon="settings">settings</span>
+<button class="bg-surface-container text-on-surface font-label-caps text-label-caps px-4 py-2 border border-secondary-container rounded-sm hover:bg-secondary-container transition-colors duration-150 uppercase tracking-widest">
+                Deploy Agent
+            </button>
+<img alt="Chief Communications Officer Profile" class="w-8 h-8 rounded-full border border-secondary-container object-cover" data-alt="A professional headshot of a Chief Communications Officer, set against a stark, high-key white background. The lighting is crisp and even, highlighting sharp corporate attire. The overall aesthetic is minimalist, modern, and conveys elite executive presence in a bright light-mode environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNkBmJ0uUPy0DoPfmScYBHNE_MlKfuXSm-kXaaLeh-6fgW6bd2NpYPLe6VkBsHA6jYMDOZULlUBK_TFBx5_p3SNKyw7Vrar5nKhLB69KXZuT0tWiO2ahSvi8sfVtP5CdXhM-ta3YfizJejHkRQE3-OsSTDpY5G1d2XWqUYoSEpKzx6PqJR-u46Wu-rb894Rlsw9EVgO1hXXLOCJM8rPsDcTGjSZ9hy9M3T8rwLuKA_l6BxptyyKV__USSFuZLi7iL9YGDdM9xxj8g"/>
+</div>
+</nav>
+<!-- Desktop Side Navigation -->
+<nav class="hidden md:flex flex-col h-screen py-gutter bg-surface-container-lowest dark:bg-inverse-surface fixed left-0 top-0 w-64 border-r border-secondary-container dark:border-on-surface-variant z-50">
+<!-- Header -->
+<div class="px-gutter mb-8 flex flex-col gap-2">
+<img alt="Organization Logo" class="w-12 h-12 mb-2 object-cover" data-alt="A highly abstract, minimalist geometric logo resembling an 'A' crafted from precision metal lines, presented on a stark white background. The lighting is soft and studio-like, emphasizing the clean lines and luxury Swiss design aesthetic. High-key light-mode atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7PX-6hBZfW9HsxFHYGKiBJjjNCxGsHpmNWIbne0FBnngXnzKnyPylmJ7fwWzucaXrmkr2017QeGUOKullKmlmFba1u2nfpL0ETTicUv3LOhqgLr-yMYyQdLkFlaoo8tRZcg3utNT-rGcRjdxMAIASvEWs3tsEyYCDrzjKM-PtqAABEFA0038fJreeXI-PfMJ-cCaI625YiDTxbpvIkon-8KFxn7zaztx4mA-dTP3VHi_TAsQ2rKs99WfXiBsNgEWVL1weokC4dqg"/>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-inverse-on-surface">Aether Global</h1>
+<span class="font-label-caps text-label-caps text-on-secondary-container uppercase">Elite Tier</span>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col flex-grow gap-1">
+<!-- Active Tab: AI Employees -->
+<li class="px-gutter py-3 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-caps text-label-caps uppercase">Workspace</span>
+</li>
+<li class="px-gutter py-3 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">emergency</span>
+<span class="font-label-caps text-label-caps uppercase">Crisis Center</span>
+</li>
+<!-- Highlighted/Active State -->
+<li class="px-gutter py-3 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out text-primary dark:text-primary-fixed font-bold border-r-2 border-primary bg-surface-container-high dark:bg-tertiary-container">
+<span class="material-symbols-outlined fill">group</span>
+<span class="font-label-caps text-label-caps uppercase">AI Employees</span>
+</li>
+<li class="px-gutter py-3 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-caps text-label-caps uppercase">Media Audit</span>
+</li>
+<li class="px-gutter py-3 flex items-center gap-3 cursor-pointer transition-all duration-200 ease-in-out text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-caps text-label-caps uppercase">Intelligence</span>
+</li>
+</ul>
+<!-- Footer -->
+<div class="px-gutter mt-auto flex flex-col gap-4">
+<button class="w-full bg-surface-container-highest text-on-surface font-label-caps text-label-caps py-3 border border-secondary-container hover:bg-primary hover:text-on-primary transition-colors duration-150 uppercase tracking-widest text-center">
+                New Simulation
+            </button>
+<ul class="flex flex-col gap-1">
+<li class="py-2 flex items-center gap-3 cursor-pointer text-on-secondary-container hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="font-label-caps text-label-caps uppercase">Support</span>
+</li>
+<li class="py-2 flex items-center gap-3 cursor-pointer text-on-secondary-container hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">history</span>
+<span class="font-label-caps text-label-caps uppercase">Archive</span>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow md:ml-64 p-margin-mobile md:p-margin-desktop bg-background w-full max-w-container-max-width mx-auto">
+<!-- Header Area -->
+<header class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 border-b border-secondary-container pb-6">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Digital Roster</h2>
+<p class="font-editorial-md text-editorial-md text-secondary">Active autonomous PR agents and current operational status.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-highest border border-secondary-container text-on-surface px-6 py-3 font-label-caps text-label-caps hover:bg-surface-dim transition-colors uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                    Filter
+                </button>
+<button class="bg-primary text-on-primary px-6 py-3 font-label-caps text-label-caps hover:bg-on-surface hover:text-on-primary transition-colors uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                    Deploy New Agent
+                </button>
+</div>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-4 md:grid-cols-12 gap-gutter">
+<!-- Team Performance Summary - Span full width on mobile, 12 cols on desktop for a top banner effect -->
+<section class="col-span-4 md:col-span-12 border border-secondary-container bg-surface p-6 flex flex-col md:flex-row gap-8 items-start md:items-center justify-between">
+<div class="flex-1 border-r-0 md:border-r border-secondary-container pr-0 md:pr-8">
+<div class="font-label-caps text-label-caps text-secondary uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">monitoring</span>
+                        Global Sentiment Index
+                    </div>
+<div class="flex items-end gap-4">
+<span class="font-display-lg text-display-lg leading-none">94.2</span>
+<span class="font-label-caps text-label-caps text-primary uppercase pb-2">+2.4% Today</span>
+</div>
+</div>
+<div class="flex-1 border-r-0 md:border-r border-secondary-container px-0 md:px-8">
+<div class="font-label-caps text-label-caps text-secondary uppercase mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">timer</span>
+                        Avg Response Time
+                    </div>
+<div class="flex items-end gap-4">
+<span class="font-display-lg text-display-lg leading-none">1.4s</span>
+<span class="font-label-caps text-label-caps text-secondary uppercase pb-2">Target &lt; 2s</span>
+</div>
+</div>
+<div class="flex-1 pl-0 md:pl-8">
+<div class="font-label-caps text-label-caps text-secondary uppercase mb-4">Active Operations</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-sm font-body-md border-b border-surface-container pb-1">
+<span class="text-on-surface">Crisis Mitigation</span>
+<span class="text-primary font-bold">1 Active</span>
+</div>
+<div class="flex justify-between items-center text-sm font-body-md border-b border-surface-container pb-1">
+<span class="text-on-surface">Content Generation</span>
+<span class="text-on-surface font-bold">14 Active</span>
+</div>
+<div class="flex justify-between items-center text-sm font-body-md">
+<span class="text-on-surface">Media Monitoring</span>
+<span class="text-on-surface font-bold">Infinite</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Agent Grid - 4 columns on mobile, 4 columns per card on desktop (3 across) -->
+<!-- Agent 1: Aria (Crisis Manager) - HIGH ALERT STATE -->
+<article class="col-span-4 md:col-span-4 border border-secondary-container bg-surface relative group">
+<!-- Status Bar - Bottom Stroke Concept -->
+<div class="absolute bottom-0 left-0 w-full h-[2px] bg-primary z-10"></div>
+<!-- Alert Banner -->
+<div class="bg-primary text-on-primary w-full py-2 px-4 font-label-caps text-label-caps uppercase flex justify-between items-center">
+<span>Crisis Response Active</span>
+<span class="material-symbols-outlined text-sm animate-pulse">warning</span>
+</div>
+<div class="p-6">
+<div class="flex items-start justify-between mb-6">
+<img alt="Aria - Crisis Manager" class="w-16 h-16 object-cover grayscale border border-secondary-container" data-alt="A striking, high-contrast black and white portrait of a confident female professional. The lighting is dramatic and cinematic, casting sharp shadows that convey a sense of intense focus and authority. Minimalist background, Swiss luxury corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0bsAwY_LtsFljtiDRdelODE6WubaqE1BRr18DngqBkN9yVXi2_3-gUkrWHqWgV49Ft_RO9zIiX4FsOVhuJN9C090QPfB8zdPHYNulwU04V5NjCy_BXjb_UXgDf0JnGKG_LZs7K7tyz2PRQ9L-EadreEPlO9DcGirPVxC8ymfb2EjGb5fg836mn0DBomFEMFoEyc8E458Aas3tWkvC1hWO_NAGgKaOxQ78Ii0rFPii3smtzjN4jlPWOh1IGgEeDQKl-f670NDZh94"/>
+<div class="bg-surface-container-highest px-3 py-1 font-label-caps text-label-caps text-on-surface uppercase border border-secondary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">emergency</span>
+                            Tier 1
+                        </div>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Aria</h3>
+<p class="font-label-caps text-label-caps text-secondary uppercase mb-6 tracking-widest">Crisis Manager</p>
+<div class="border-t border-secondary-container pt-4 mb-4">
+<div class="font-label-caps text-label-caps text-secondary uppercase mb-2">Current Task</div>
+<p class="font-body-md text-sm text-on-surface font-semibold leading-tight">Neutralizing negative sentiment spike on Platform X regarding supply chain rumor.</p>
+</div>
+<div class="flex justify-between items-center text-xs">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Health: Optimal</span>
+<span class="font-label-caps text-label-caps text-primary uppercase border-b border-primary cursor-pointer hover:opacity-70 transition-opacity">Intervene</span>
+</div>
+</div>
+</article>
+<!-- Agent 2: Bastian (Creative Director) -->
+<article class="col-span-4 md:col-span-4 border border-secondary-container bg-surface relative group hover:bg-surface-bright transition-colors">
+<!-- Status Bar - Bottom Stroke Concept (Analyzing/Active) -->
+<div class="absolute bottom-0 left-0 w-full h-[2px] bg-tertiary z-10"></div>
+<div class="p-6 h-full flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<img alt="Bastian - Creative Director" class="w-16 h-16 object-cover grayscale border border-secondary-container" data-alt="A clean, high-contrast black and white portrait of a thoughtful male professional with glasses. The lighting is soft but directed, highlighting intellectual features. Set against a pure white background in a minimalist, modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcXw77LXXMetk2qfkN06TyISbmR8MLIiQGWQVVzyMva-otE6Rp7VejV2UqdQ1j_NJKl11Et1vMhWU70gSesD3ymbDhF-44Vdrl0RyfYi-6Eo5epaHUP3_LRRtT5K4snCAp0oTmazgfn_4BiufGo-c4WeJ8BzA_RUj8eLJHuzKsxH2Xe9OrwhW9c_bkURJvoT1lYdr3mWRsHB3i6oGypj0WWI1puS6rV7rCi5RpyodRU5UlsL6qrAM3-TXB6nqhJ8CZ-pckQFSJgMU"/>
+<div class="bg-surface-container-highest px-3 py-1 font-label-caps text-label-caps text-on-surface uppercase border border-secondary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">brush</span>
+                            Creative
+                        </div>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Bastian</h3>
+<p class="font-label-caps text-label-caps text-secondary uppercase mb-6 tracking-widest">Creative Director</p>
+<div class="border-t border-secondary-container pt-4 mb-4 flex-grow">
+<div class="font-label-caps text-label-caps text-secondary uppercase mb-2">Current Task</div>
+<p class="font-body-md text-sm text-on-surface leading-tight">Generating Q3 Campaign copy variants for A/B testing across primary channels.</p>
+</div>
+<div class="flex justify-between items-center text-xs mt-auto">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Health: Optimal</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase border-b border-on-surface cursor-pointer hover:opacity-70 transition-opacity">Review Work</span>
+</div>
+</div>
+</article>
+<!-- Agent 3: Chloe (Media Monitor) -->
+<article class="col-span-4 md:col-span-4 border border-secondary-container bg-surface relative group hover:bg-surface-bright transition-colors">
+<!-- Status Bar - Bottom Stroke Concept (Analyzing/Active) -->
+<div class="absolute bottom-0 left-0 w-full h-[2px] bg-tertiary z-10"></div>
+<div class="p-6 h-full flex flex-col">
+<div class="flex items-start justify-between mb-6">
+<div class="w-16 h-16 bg-surface-container-high border border-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-secondary">radar</span>
+</div>
+<div class="bg-surface-container-highest px-3 py-1 font-label-caps text-label-caps text-on-surface uppercase border border-secondary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">visibility</span>
+                            Analyst
+                        </div>
+</div>
+<h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-1">Chloe</h3>
+<p class="font-label-caps text-label-caps text-secondary uppercase mb-6 tracking-widest">Media Monitor</p>
+<div class="border-t border-secondary-container pt-4 mb-4 flex-grow">
+<div class="font-label-caps text-label-caps text-secondary uppercase mb-2">Current Task</div>
+<p class="font-body-md text-sm text-on-surface leading-tight">Scanning 14,000+ global news sources for competitor keyword mentions.</p>
+</div>
+<div class="flex justify-between items-center text-xs mt-auto">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Health: Optimal</span>
+<span class="font-label-caps text-label-caps text-on-surface uppercase border-b border-on-surface cursor-pointer hover:opacity-70 transition-opacity">View Logs</span>
+</div>
+</div>
+</article>
+<!-- Agent 4: Standby (Placeholder) -->
+<article class="col-span-4 md:col-span-4 border border-secondary-container border-dashed bg-surface-container-low relative group flex flex-col items-center justify-center p-8 text-center h-full min-h-[300px] cursor-pointer hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim mb-4">add_circle</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface mb-2">Deploy Agent</h3>
+<p class="font-body-md text-sm text-secondary">Initialize a new specialized digital employee from the Aether repository.</p>
+</article>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,144 @@
+{
+  "brand": {
+    "product": "AETHER PR",
+    "org": "Aether Global",
+    "tier": "Elite-Stufe",
+    "operations": "OPERATIONEN",
+    "alpinCore": "ALPIN_CORE",
+    "alpinTier": "Alpine Stufe 1"
+  },
+  "nav": {
+    "workspace": "Arbeitsbereich",
+    "crisisCenter": "Krisenzentrum",
+    "aiEmployees": "KI-Mitarbeiter",
+    "mediaAudit": "Medienaudit",
+    "intelligence": "Intelligence",
+    "strategy": "Strategie",
+    "workflow": "Workflow",
+    "brandVoice": "Markenstimme",
+    "methodology": "Methodik",
+    "support": "Support",
+    "archive": "Archiv",
+    "newSimulation": "Neue Simulation",
+    "deployAgent": "Agent einsetzen"
+  },
+  "actions": {
+    "filter": "Filtern",
+    "deployNewAgent": "Neuen Agent einsetzen",
+    "intervene": "Eingreifen",
+    "reviewWork": "Arbeit prüfen",
+    "viewLogs": "Protokolle",
+    "notifications": "Benachrichtigungen",
+    "settings": "Einstellungen"
+  },
+  "teamHub": {
+    "title": "Digitale Mannschaft",
+    "subtitle": "Aktive autonome PR-Agenten und aktueller Betriebsstatus.",
+    "globalSentiment": "Globaler Stimmungsindex",
+    "sentimentDelta": "+2,4 % heute",
+    "avgResponse": "Ø Antwortzeit",
+    "responseTarget": "Ziel < 2 s",
+    "activeOperations": "Aktive Operationen",
+    "crisisMitigation": "Krisenbewältigung",
+    "contentGeneration": "Inhaltserstellung",
+    "mediaMonitoring": "Medienüberwachung",
+    "active": "{{count}} aktiv",
+    "infinite": "Unbegrenzt",
+    "crisisBanner": "Krisenreaktion aktiv",
+    "deployAgentTitle": "Agent einsetzen",
+    "deployAgentDesc": "Neuen spezialisierten Digital Employee aus dem Aether-Repository initialisieren.",
+    "health": "Status: Optimal",
+    "currentTask": "Aktuelle Aufgabe",
+    "agents": {
+      "aria": {
+        "name": "Aria",
+        "role": "Krisenmanagerin",
+        "tier": "Stufe 1",
+        "task": "Neutralisierung eines negativen Stimmungsanstiegs auf Plattform X wegen Lieferketten-Gerücht."
+      },
+      "bastian": {
+        "name": "Bastian",
+        "role": "Kreativdirektor",
+        "badge": "Kreativ",
+        "task": "Q3-Kampagnentexte für A/B-Tests über Hauptkanäle erstellen."
+      },
+      "chloe": {
+        "name": "Chloe",
+        "role": "Medienmonitor",
+        "badge": "Analystin",
+        "task": "Über 14.000 globale Nachrichtenquellen auf Wettbewerber-Keywords scannen."
+      }
+    }
+  },
+  "crisis": {
+    "incident": "AKTIVER VORFALL: GLOBALER AUSFALL",
+    "defcon": "DEFCON 2",
+    "sentimentIndex": "Öffentlicher Stimmungsindex",
+    "liveFeed": "Live-Social-Feed",
+    "recommendedActions": "Empfohlene Maßnahmen",
+    "draftStatement": "Holding-Statement entwerfen",
+    "escalateLegal": "An Rechtsabteilung eskalieren",
+    "pauseCampaigns": "Alle bezahlten Kampagnen pausieren",
+    "feedItems": {
+      "item1": "Großes Medium berichtet über Dienstunterbrechung in EU-Regionen.",
+      "item2": "Executive-Hashtag mit gemischter Stimmung im Trend (-62 %).",
+      "item3": "Wettbewerber verstärkt Ausfall-Narrativ in Fachpresse."
+    }
+  },
+  "workflow": {
+    "title": "Workflow-Orchestrator",
+    "subtitle": "Multi-Agent-PR-Pipelines mit präzisem Timing koordinieren.",
+    "pipeline": "Aktive Pipeline",
+    "stage": "Stufe {{n}}",
+    "stages": {
+      "intake": "Aufnahme & Triage",
+      "draft": "Entwurfserstellung",
+      "review": "Executive-Review",
+      "publish": "Distribution"
+    },
+    "status": {
+      "running": "Läuft",
+      "queued": "Warteschlange",
+      "complete": "Abgeschlossen"
+    }
+  },
+  "brandVoice": {
+    "title": "Markenstimmen-Labor",
+    "subtitle": "Ton, Rhythmus und lexikalische Grenzen vor Veröffentlichung simulieren.",
+    "toneMatrix": "Ton-Matrix",
+    "axes": {
+      "formal": "Formell",
+      "casual": "Locker",
+      "bold": "Mutig",
+      "restrained": "Zurückhaltend"
+    },
+    "preview": "Live-Vorschau",
+    "sampleDraft": "Wir bleiben der operativen Transparenz verpflichtet, während unsere Teams den vollständigen Service in allen Regionen wiederherstellen. Updates folgen stündlich."
+  },
+  "intelligence": {
+    "title": "Trend- & Diskurs-Intelligence",
+    "subtitle": "Echtzeit-Narrativ-Mapping in globalen Medienökosystemen.",
+    "volume": "Diskursvolumen",
+    "velocity": "Narrativ-Geschwindigkeit",
+    "risk": "Reputationsrisiko",
+    "protocols": {
+      "resilience": "Das Resilienz-Protokoll",
+      "transparency": "Transparenz-Schleife",
+      "silence": "Strategische Stille"
+    }
+  },
+  "methodology": {
+    "title": "Master-Copy-Methodik",
+    "subtitle": "Kanonische Frameworks für hochriskante Unternehmenskommunikation.",
+    "pillar": "Säule {{n}}",
+    "pillars": {
+      "clarity": "Radikale Klarheit",
+      "empathy": "Stakeholder-Empathie",
+      "authority": "Executive-Autorität"
+    },
+    "score": "Compliance-Score"
+  },
+  "language": {
+    "label": "Sprache"
+  }
+}

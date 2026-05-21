@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Brand Voice Simulation Lab - AETHER PR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Inter:wght@400&amp;family=Newsreader:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#e5bdb7",
+                        "on-primary-fixed": "#410000",
+                        "on-secondary-container": "#636263",
+                        "on-secondary-fixed": "#1b1b1c",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdad5",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#5c403b",
+                        "secondary": "#5f5e5f",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "tertiary": "#565858",
+                        "on-primary-container": "#fff1ef",
+                        "inverse-primary": "#ffb4a8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#efeded",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#e5e2e3",
+                        "surface-dim": "#dbdad9",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "secondary-container": "#e2dfe0",
+                        "primary-container": "#d52b1e",
+                        "surface": "#fbf9f8",
+                        "inverse-surface": "#303031",
+                        "on-primary-fixed-variant": "#930001",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "outline": "#906f6a",
+                        "on-background": "#1b1c1c",
+                        "on-secondary-fixed-variant": "#474647",
+                        "tertiary-container": "#6e7070",
+                        "surface-container-high": "#e9e8e7",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#f4f4f4",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e4e2e2",
+                        "tertiary-fixed": "#e2e2e2",
+                        "background": "#fbf9f8",
+                        "primary": "#b10806",
+                        "surface-tint": "#bc160e",
+                        "secondary-fixed-dim": "#c8c6c7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "margin-mobile": "16px",
+                        "unit": "4px",
+                        "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "editorial-md": ["Newsreader"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "800" }],
+                        "editorial-md": ["20px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md h-full flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="hidden md:flex flex-col h-screen py-gutter bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-primary-fixed font-label-caps text-label-caps fixed left-0 top-0 w-64 border-r border-secondary-container dark:border-on-surface-variant transition-all duration-200 ease-in-out z-40">
+<!-- Header -->
+<div class="px-gutter mb-8">
+<div class="flex items-center gap-4 mb-6">
+<img alt="Organization Logo" class="w-10 h-10 object-cover border border-outline-variant" data-alt="A sleek, minimalist, abstract, geometric logo representing a high-end luxury Swiss brand. The logo is composed of crisp, sharp black and white lines. The lighting is bright and high-key, creating a clean, modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMp-nyXNYxeMnOOPOCAdGtjSzgnBr8Dv5j016twd6_JA5EOAC0kyQuCaWQuXOap31rsAkBHelUfSast94MQoqTf7hvLTRUMHvp27C8jIfeFucyG5mAWC8cVnID4Av0gvOStaN1lNTp5SfIgWKmsuSni_vG3hTrKPY4vmQnEcoUjrtzoThpkfvIeu3e7cJ8p2KEKr46EuCYgNg8QVp2PMN3uytSgrYWQ4LBYbct-UV-NgHNKI7unywx6524x6tD9_8lDF2AA8v3gSw"/>
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-inverse-on-surface tracking-tighter text-xl">Aether Global</h1>
+<span class="text-on-secondary-container dark:text-on-tertiary-fixed-variant opacity-80 mt-1 block">Elite Tier</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 hover:bg-surface-tint transition-colors duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">add</span>
+                New Simulation
+            </button>
+</div>
+<!-- Navigation Links -->
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter py-3 flex items-center gap-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+                Workspace
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter py-3 flex items-center gap-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+                Crisis Center
+            </a>
+<a class="text-primary dark:text-primary-fixed font-bold border-r-2 border-primary bg-surface-container-high dark:bg-tertiary-container py-3 pl-gutter flex items-center gap-3" href="#">
+<span class="material-symbols-outlined fill" data-icon="group">group</span>
+                AI Employees
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter py-3 flex items-center gap-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Media Audit
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter py-3 flex items-center gap-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+                Intelligence
+            </a>
+</div>
+<!-- Footer Links -->
+<div class="mt-auto flex flex-col gap-2">
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter py-3 flex items-center gap-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+                Support
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter py-3 flex items-center gap-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+                Archive
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 w-full h-full">
+<!-- TopNavBar (Mobile only for Nav, but acts as header for both) -->
+<header class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full sticky top-0 z-30 bg-surface dark:bg-surface-dim border-b border-secondary-container dark:border-on-surface-variant">
+<div class="md:hidden flex items-center gap-3">
+<span class="font-headline-lg-mobile text-headline-lg-mobile tracking-tighter text-primary dark:text-primary-fixed">AETHER PR</span>
+</div>
+<div class="hidden md:flex items-center gap-4">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Brand Voice Lab</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-secondary-container hover:bg-secondary-container transition-colors duration-150 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-secondary-container hover:bg-secondary-container transition-colors duration-150 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="hidden md:flex bg-on-surface text-surface py-2 px-4 hover:bg-tertiary transition-colors duration-150 font-label-caps text-label-caps items-center gap-2 cursor-pointer active:scale-95">
+                    Deploy Agent
+                </button>
+<img alt="Chief Communications Officer Profile" class="w-8 h-8 object-cover border border-outline-variant cursor-pointer" data-alt="A striking portrait of a sophisticated Chief Communications Officer, professional, sharp lighting, high contrast black and white aesthetic with minimal color, modern luxury corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRqIUZuuOCkmCS7K0pnZNZvozI7XK5-USuriznpTp0PnGaBMN4NXofBOeyPJ2x2OPUIn0AR8sQ3WvbfppZgKXCq4urDgQDLUz1oAM961PTWv31snhT1X2y-TLR37d94jXz4jPv_GLioxkEtnyxcVEBb2SxCwsgyEBurqx2aB1IsJjGXqBOX2JShr7Yshjz9PzlsOYDO2mLNBNuUHAwyt7A7PkBpWH1o0MsO_oTTQE-jBgW_9RVfJuLTDqkOhQbDZmw6onhBOWJnX4"/>
+</div>
+</header>
+<!-- Lab Content -->
+<main class="flex-1 overflow-y-auto p-margin-mobile md:p-margin-desktop bg-background">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter h-full">
+<!-- Left Panel: Style Analysis -->
+<section class="lg:col-span-5 flex flex-col gap-gutter h-full">
+<div class="bg-surface-container-lowest border border-secondary-container p-6 flex flex-col h-full">
+<div class="flex justify-between items-center mb-6 pb-4 border-b border-secondary-container">
+<h3 class="font-label-caps text-label-caps text-secondary">Style Analysis Engine</h3>
+<span class="material-symbols-outlined text-primary" data-icon="troubleshoot">troubleshoot</span>
+</div>
+<div class="mb-6">
+<label class="font-label-caps text-label-caps text-on-surface block mb-2">Reference Source</label>
+<select class="w-full bg-surface border-b-2 border-secondary-container border-t-0 border-l-0 border-r-0 focus:ring-0 focus:border-error py-2 font-body-md text-on-surface">
+<option>Q3 'Alpine Mastery' Campaign</option>
+<option>Annual Shareholder Letter (2023)</option>
+<option>Crisis Response PR-402</option>
+</select>
+</div>
+<div class="flex-1 overflow-y-auto pr-2">
+<div class="space-y-4">
+<!-- Lexical Markers -->
+<div>
+<h4 class="font-label-caps text-label-caps text-secondary mb-3">Dominant Lexical Markers</h4>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container border border-secondary-container text-sm">"Precision" (14%)</span>
+<span class="px-3 py-1 bg-surface-container border border-secondary-container text-sm">"Heritage" (9%)</span>
+<span class="px-3 py-1 bg-surface-container border border-secondary-container text-sm">"Uncompromising" (7%)</span>
+</div>
+</div>
+<!-- Tone Breakdown -->
+<div class="pt-4 border-t border-secondary-container">
+<h4 class="font-label-caps text-label-caps text-secondary mb-4">Structural Analysis</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>Sentence Complexity</span>
+<span class="font-bold">High (Avg. 18 words)</span>
+</div>
+<div class="w-full bg-surface-container h-1">
+<div class="bg-on-surface h-1 w-3/4"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>Emotional Register</span>
+<span class="font-bold">Restrained</span>
+</div>
+<div class="w-full bg-surface-container h-1">
+<div class="bg-on-surface h-1 w-1/4"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-1">
+<span>Authoritative Stance</span>
+<span class="font-bold">Absolute</span>
+</div>
+<div class="w-full bg-surface-container h-1">
+<div class="bg-primary h-1 w-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Generation & Comparison -->
+<section class="lg:col-span-7 flex flex-col gap-gutter h-full">
+<!-- Generation Controls -->
+<div class="bg-surface-container-lowest border border-secondary-container p-6">
+<div class="flex flex-col md:flex-row gap-6 items-end">
+<div class="flex-1 w-full">
+<label class="font-label-caps text-label-caps text-on-surface block mb-2">Simulated Persona</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="border border-on-surface bg-on-surface text-surface py-2 px-4 hover:bg-tertiary transition-colors text-sm">Sophisticated</button>
+<button class="border border-secondary-container bg-surface py-2 px-4 hover:bg-surface-container transition-colors text-sm">Bold</button>
+<button class="border border-secondary-container bg-surface py-2 px-4 hover:bg-surface-container transition-colors text-sm">Trustworthy</button>
+</div>
+</div>
+<button class="bg-primary text-on-primary py-3 px-8 hover:bg-surface-tint transition-colors duration-150 font-label-caps text-label-caps whitespace-nowrap w-full md:w-auto">
+                                Run Simulation
+                            </button>
+</div>
+</div>
+<!-- Output Comparison (Bento Grid Style) -->
+<div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-gutter overflow-hidden">
+<!-- Output A -->
+<div class="bg-surface-container-lowest border border-secondary-container p-6 flex flex-col relative h-full">
+<div class="absolute top-0 left-0 w-full h-1 bg-on-surface"></div>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface">Simulation Alpha</h3>
+<span class="text-xs bg-surface-container px-2 py-1 border border-secondary-container">Sophisticated</span>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+<p class="font-editorial-md text-editorial-md text-on-surface mb-4">
+                                    In an era characterized by fleeting trends and compromised standards, true excellence remains stubbornly rare. Our latest endeavor is not merely a product; it is a testament to the uncompromising rigor that defines our heritage.
+                                </p>
+<p class="font-editorial-md text-editorial-md text-on-surface">
+                                    We invite you to experience precision engineering devoid of superfluous embellishment—a pure distillation of purpose and design.
+                                </p>
+</div>
+<div class="mt-4 pt-4 border-t border-secondary-container flex justify-between items-center">
+<span class="text-sm text-secondary">Confidence: 94%</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container text-on-surface border border-transparent hover:border-secondary-container transition-all" title="Copy"><span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span></button>
+<button class="p-1 hover:bg-surface-container text-on-surface border border-transparent hover:border-secondary-container transition-all" title="Edit"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</div>
+</div>
+</div>
+<!-- Output B -->
+<div class="bg-surface-container-lowest border border-secondary-container p-6 flex flex-col relative h-full">
+<div class="absolute top-0 left-0 w-full h-1 bg-surface-container-high"></div>
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-label-caps text-label-caps text-on-surface">Simulation Beta</h3>
+<span class="text-xs bg-surface-container px-2 py-1 border border-secondary-container">Bold</span>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 custom-scrollbar">
+<p class="font-editorial-md text-editorial-md text-on-surface mb-4">
+                                    Compromise is the enemy of progress. While others settle for industry standards, we redefine them. This launch disrupts the status quo, delivering unprecedented performance wrapped in brutalist, functional architecture.
+                                </p>
+<p class="font-editorial-md text-editorial-md text-on-surface">
+                                    Expect nothing less than absolute dominance in its class. The benchmark hasn't been raised; it has been completely rewritten.
+                                </p>
+</div>
+<div class="mt-4 pt-4 border-t border-secondary-container flex justify-between items-center">
+<span class="text-sm text-secondary">Confidence: 88%</span>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-container text-on-surface border border-transparent hover:border-secondary-container transition-all" title="Copy"><span class="material-symbols-outlined text-sm" data-icon="content_copy">content_copy</span></button>
+<button class="p-1 hover:bg-surface-container text-on-surface border border-transparent hover:border-secondary-container transition-all" title="Edit"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<style>
+        /* Custom minimalist scrollbar for inner content areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #e2dfe0;
+        }
+        .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #5c403b;
+        }
+    </style>
+</body></html>

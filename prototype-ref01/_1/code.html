@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trend &amp; Discourse Intelligence - ALPIN_CORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1b1c1c",
+                        "tertiary": "#565858",
+                        "surface-bright": "#fbf9f8",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c6c7",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#ffdad5",
+                        "inverse-surface": "#303031",
+                        "surface-container": "#efeded",
+                        "on-error": "#ffffff",
+                        "outline": "#906f6a",
+                        "inverse-primary": "#ffb4a8",
+                        "secondary": "#5f5e5f",
+                        "on-secondary-fixed-variant": "#474647",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#410000",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "secondary-fixed": "#e5e2e3",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-variant": "#e4e2e2",
+                        "surface-dim": "#dbdad9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#1b1b1c",
+                        "outline-variant": "#e5bdb7",
+                        "primary-container": "#d52b1e",
+                        "secondary-container": "#e2dfe0",
+                        "surface": "#fbf9f8",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-surface-variant": "#5c403b",
+                        "on-primary-container": "#fff1ef",
+                        "surface-tint": "#bc160e",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-secondary-container": "#636263",
+                        "background": "#fbf9f8",
+                        "primary": "#b10806",
+                        "on-tertiary-container": "#f4f4f4",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e9e8e7",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f5f3f3",
+                        "tertiary-container": "#6e7070",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#930001"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max-width": "1440px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "editorial-md": ["Newsreader"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "label-caps": ["Hanken Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "editorial-md": ["20px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "800" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e4e2e2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c8c6c7;
+        }
+        /* Alpine Grid Helper */
+        .alpine-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 1024px) {
+            .alpine-grid { grid-template-columns: repeat(8, 1fr); gap: 16px; }
+        }
+        @media (max-width: 768px) {
+            .alpine-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden min-h-screen flex">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col h-screen w-64 sticky left-0 bg-surface-container-highest dark:bg-on-background border-r border-secondary dark:border-tertiary py-8 z-50 flex-shrink-0">
+<!-- Header -->
+<div class="px-6 mb-12">
+<div class="flex items-center gap-3 mb-4">
+<img alt="Digital Employee Unit" class="w-10 h-10 object-cover border-b-2 border-primary" data-alt="A macro, ultra-high-definition studio shot of a faceted geometric sculpture resembling a stylized human profile, rendered in pristine white marble with subtle metallic red veins. The lighting is harsh and directional, creating stark contrasts and deep shadows, embodying a precise, engineered aesthetic. The background is pure, seamless light grey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFSYwGXlWLQir6H-xjfEGWZp8vex-gHvBJvJBPmvQgwvQoqU15loYmw2kBc7135gnm92JLrKZI7R_nDE7zry0Q7rZOyAQuLaMh8mUr_lsyonKTs3F6g4rcwD7S8Gc95KKnUJcyzxlsqMxLIwHiZdqvCD608OOpI8_E7Q9vvAstgt55CyEybjP7RO_DrJn5EYgy3FTv4o5moQYiTd3qDTKNyKMX5ffLYtxNMJCVTRGh4rLgAVV0V8SzMJ5qPGJoMPtcH_02nBhvF38"/>
+<div>
+<h2 class="font-headline-lg text-[20px] font-black text-on-background tracking-tighter leading-none">OPERATIONS</h2>
+<span class="font-label-caps text-label-caps text-secondary mt-1 block">Alpine Tier 1</span>
+</div>
+</div>
+<button class="w-full bg-on-background text-on-primary font-label-caps text-label-caps uppercase py-3 px-4 hover:bg-primary transition-colors duration-150 flex justify-center items-center gap-2">
+                Deploy Agent
+                <span class="material-symbols-outlined text-[16px]">rocket_launch</span>
+</button>
+</div>
+<!-- Main Nav -->
+<div class="flex-1 overflow-y-auto">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 text-secondary dark:text-secondary-fixed-dim border-l-4 border-transparent pl-4 py-3 hover:border-primary-fixed hover:bg-secondary-container dark:hover:bg-tertiary-container transition-all active:translate-x-1 duration-100 font-label-caps text-label-caps uppercase" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+                        Workspace
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-secondary dark:text-secondary-fixed-dim border-l-4 border-transparent pl-4 py-3 hover:border-primary-fixed hover:bg-secondary-container dark:hover:bg-tertiary-container transition-all active:translate-x-1 duration-100 font-label-caps text-label-caps uppercase" href="#">
+<span class="material-symbols-outlined">insights</span>
+                        Strategy
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-on-background dark:text-surface-bright border-l-4 border-primary bg-surface-bright dark:bg-secondary font-bold pl-4 py-3 hover:border-primary-fixed hover:bg-secondary-container dark:hover:bg-tertiary-container transition-all active:translate-x-1 duration-100 font-label-caps text-label-caps uppercase" href="#">
+<span class="material-symbols-outlined fill">psychology</span>
+                        Intelligence
+                    </a>
+</li>
+</ul>
+</div>
+<!-- Footer Nav -->
+<div class="mt-auto px-0 pt-6 border-t border-tertiary-fixed mx-4">
+<ul class="flex flex-col gap-1">
+<li>
+<a class="flex items-center gap-3 text-secondary dark:text-secondary-fixed-dim border-l-4 border-transparent pl-4 py-3 hover:border-primary-fixed hover:bg-secondary-container dark:hover:bg-tertiary-container transition-all active:translate-x-1 duration-100 font-label-caps text-label-caps uppercase" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+                        Support
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 text-secondary dark:text-secondary-fixed-dim border-l-4 border-transparent pl-4 py-3 hover:border-primary-fixed hover:bg-secondary-container dark:hover:bg-tertiary-container transition-all active:translate-x-1 duration-100 font-label-caps text-label-caps uppercase" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                        Archive
+                    </a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col min-h-screen relative w-full">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface dark:bg-on-background w-full top-0 sticky border-b border-secondary dark:border-tertiary z-40">
+<div class="flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full max-w-container-max-width mx-auto">
+<!-- Brand / Left -->
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-background hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-on-background dark:text-surface-bright uppercase tracking-tighter leading-none">ALPIN_CORE</h1>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-2 md:gap-4">
+<button class="text-secondary dark:text-secondary-fixed hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container dark:hover:text-on-primary-container transition-colors duration-150 p-2 rounded-none active:scale-95 transition-transform hidden md:block">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="h-6 w-px bg-tertiary-fixed mx-2 hidden md:block"></div>
+<button class="text-secondary dark:text-secondary-fixed hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container dark:hover:text-on-primary-container transition-colors duration-150 p-2 rounded-none active:scale-95 transition-transform relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="text-secondary dark:text-secondary-fixed hover:bg-primary hover:text-on-primary dark:hover:bg-primary-container dark:hover:text-on-primary-container transition-colors duration-150 p-2 rounded-none active:scale-95 transition-transform hidden sm:block">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-error hover:bg-error hover:text-on-error transition-colors duration-150 p-2 rounded-none active:scale-95 transition-transform">
+<span class="material-symbols-outlined">crisis_alert</span>
+</button>
+<div class="ml-2 pl-2 md:pl-4 md:border-l border-tertiary-fixed">
+<img alt="Executive User Profile" class="w-8 h-8 md:w-10 md:h-10 object-cover border border-secondary p-[2px]" data-alt="A stark, high-contrast portrait of a professional male in a tailored charcoal suit against a pure white background. The lighting is clinical and sharp, highlighting the precise tailoring of the suit. The image exudes authority and control, fitting a corporate luxury aesthetic. Deep blacks and stark whites dominate, with no extraneous color distractions." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj8vqELA_n_TlkFHM_peBiNXuAoWKhO0A4lK7rf1PhXSfdyS2_AJCSH3kgPPRah3DeiR06tETc86jAO5V9o1evrSEMrbAwDEbpgXP2i3-MRun63wKfvaEYcoiIhqUTIhDm_izXQgxpZk-97b8YJBfbEa1Bq8B7aikTXFgyZWk5UV3tHPaTdSFszX7xvJeicG6vZeb9KG9psUE5rGqymogkrDoWFxDAbrl1HY391OBNHmbFOTLf70Vu2q0tO-RP862ZVcINRnMwWiU"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 p-margin-mobile md:p-gutter max-w-container-max-width mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-8 md:mb-12 border-b-2 border-on-background pb-6 flex flex-col md:flex-row md:justify-between md:items-end gap-4">
+<div>
+<h2 class="font-display-lg text-headline-lg md:text-display-lg text-on-background mb-2">Trend &amp; Discourse Intelligence</h2>
+<p class="font-editorial-md text-editorial-md text-tertiary max-w-2xl">Real-time mapping of narrative vectors and predictive public response modeling.</p>
+</div>
+<div class="flex items-center gap-3 text-label-caps font-label-caps uppercase text-secondary bg-surface-container py-2 px-4 border border-tertiary-fixed">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Live Sync: T-Minus 12s
+                </div>
+</div>
+<!-- Dashboard Grid -->
+<div class="alpine-grid">
+<!-- Bento Cell 1: Real-time Trend Radar (Spans 8 cols on desktop) -->
+<div class="col-span-12 lg:col-span-8 bg-surface border border-surface-variant p-6 relative group hover:border-secondary transition-colors duration-300 min-h-[400px] flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-label-caps text-label-caps uppercase text-on-background tracking-widest border-b border-on-background pb-1">Narrative Radar</h3>
+<button class="text-tertiary hover:text-primary"><span class="material-symbols-outlined text-[20px]">filter_list</span></button>
+</div>
+<!-- Radar Visualization Canvas (CSS constructed) -->
+<div class="flex-1 relative flex items-center justify-center overflow-hidden">
+<!-- Concentric Grid Lines -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+<div class="w-[80%] h-[80%] rounded-full border border-secondary absolute"></div>
+<div class="w-[60%] h-[60%] rounded-full border border-secondary absolute"></div>
+<div class="w-[40%] h-[40%] rounded-full border border-secondary absolute"></div>
+<div class="w-[20%] h-[20%] rounded-full border border-secondary absolute"></div>
+<!-- Crosshairs -->
+<div class="w-full h-[1px] bg-secondary absolute"></div>
+<div class="h-full w-[1px] bg-secondary absolute"></div>
+</div>
+<!-- Data Points -->
+<div class="absolute w-full h-full">
+<!-- High Threat / Emerging -->
+<div class="absolute top-[20%] left-[30%] group/point cursor-pointer">
+<div class="w-4 h-4 bg-primary border-2 border-surface rounded-full shadow-[0_0_15px_rgba(177,8,6,0.5)]"></div>
+<div class="absolute top-6 left-1/2 -translate-x-1/2 bg-on-background text-on-primary font-label-caps text-[10px] px-2 py-1 whitespace-nowrap opacity-0 group-hover/point:opacity-100 transition-opacity">Labor Dispute Narrative</div>
+</div>
+<!-- Steady / Monitored -->
+<div class="absolute top-[60%] left-[70%] group/point cursor-pointer">
+<div class="w-3 h-3 bg-secondary border-2 border-surface rounded-full"></div>
+<div class="absolute top-5 left-1/2 -translate-x-1/2 bg-surface text-on-background border border-secondary font-label-caps text-[10px] px-2 py-1 whitespace-nowrap opacity-0 group-hover/point:opacity-100 transition-opacity">Q3 Earnings Sentiment</div>
+</div>
+<!-- Emerging Positive -->
+<div class="absolute top-[40%] left-[65%] group/point cursor-pointer">
+<div class="w-3 h-3 bg-surface-bright border-2 border-secondary rounded-full"></div>
+<div class="absolute top-5 left-1/2 -translate-x-1/2 bg-surface text-on-background border border-secondary font-label-caps text-[10px] px-2 py-1 whitespace-nowrap opacity-0 group-hover/point:opacity-100 transition-opacity">Sustainability Initative</div>
+</div>
+<div class="absolute top-[75%] left-[25%] group/point cursor-pointer">
+<div class="w-2 h-2 bg-outline border border-surface rounded-full"></div>
+<div class="absolute top-4 left-1/2 -translate-x-1/2 bg-surface text-on-background border border-secondary font-label-caps text-[10px] px-2 py-1 whitespace-nowrap opacity-0 group-hover/point:opacity-100 transition-opacity">Competitor Recall</div>
+</div>
+</div>
+<!-- Quadrant Labels -->
+<span class="absolute top-4 left-1/2 -translate-x-1/2 text-[10px] font-label-caps uppercase text-tertiary">High Velocity</span>
+<span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[10px] font-label-caps uppercase text-tertiary">Low Velocity</span>
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-[10px] font-label-caps uppercase text-tertiary -rotate-90 origin-left">Negative Sentiment</span>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-label-caps uppercase text-tertiary rotate-90 origin-right">Positive Sentiment</span>
+</div>
+</div>
+<!-- Bento Cell 2: Predictive Scoring (Spans 4 cols on desktop) -->
+<div class="col-span-12 lg:col-span-4 bg-on-background text-on-primary p-6 flex flex-col justify-between min-h-[400px]">
+<div>
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest border-b border-tertiary pb-1 mb-6 text-surface-variant">72Hr Predictive Vector</h3>
+<div class="mb-8">
+<span class="font-editorial-md text-[18px] text-surface-dim block mb-2">Analyzed Copy Approach:</span>
+<p class="font-body-md text-body-md text-on-primary pl-4 border-l-2 border-primary italic">"While we acknowledge the temporary disruptions, our commitment to systemic restructuring remains steadfast. Short-term friction will yield long-term stability."</p>
+</div>
+<div class="space-y-6">
+<!-- Score Bar 1 -->
+<div>
+<div class="flex justify-between text-[10px] font-label-caps uppercase mb-2">
+<span class="text-tertiary-fixed-dim">Public Receptiveness</span>
+<span class="text-primary-fixed font-bold">34%</span>
+</div>
+<div class="w-full bg-inverse-surface h-[2px]">
+<div class="bg-primary-fixed h-full" style="width: 34%"></div>
+</div>
+</div>
+<!-- Score Bar 2 -->
+<div>
+<div class="flex justify-between text-[10px] font-label-caps uppercase mb-2">
+<span class="text-tertiary-fixed-dim">Media Amplification Risk</span>
+<span class="text-error-container font-bold">88%</span>
+</div>
+<div class="w-full bg-inverse-surface h-[2px]">
+<div class="bg-error h-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-4 border-t border-inverse-surface">
+<div class="flex items-start gap-3 text-error-container">
+<span class="material-symbols-outlined">warning</span>
+<p class="font-body-md text-[14px] leading-tight">High probability of interpretation as "callous." Recommended immediate pivot to 'The Empathy Bridge' framework.</p>
+</div>
+</div>
+</div>
+<!-- Bento Cell 3: Comparative Analysis (Spans 8 cols) -->
+<div class="col-span-12 lg:col-span-8 bg-surface border border-surface-variant p-6">
+<h3 class="font-label-caps text-label-caps uppercase text-on-background tracking-widest border-b border-on-background pb-1 mb-6">Voice Benchmark Comparison</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="font-label-caps text-[10px] text-tertiary border-b border-surface-variant">
+<th class="py-3 px-2 font-normal uppercase">Benchmark Era</th>
+<th class="py-3 px-2 font-normal uppercase">Tone Metric</th>
+<th class="py-3 px-2 font-normal uppercase">Lexical Complexity</th>
+<th class="py-3 px-2 font-normal uppercase">Deviation</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-[14px]">
+<tr class="border-b border-surface-container-high hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-2 font-medium">Classic Era (2015-2018)</td>
+<td class="py-4 px-2 text-secondary">Authoritative / Distant</td>
+<td class="py-4 px-2">High (Gunning Fog 14)</td>
+<td class="py-4 px-2 font-label-caps text-[12px]">+4.2 <span class="material-symbols-outlined text-[14px] align-middle text-secondary">trending_up</span></td>
+</tr>
+<tr class="border-b border-surface-container-high hover:bg-surface-container-lowest transition-colors">
+<td class="py-4 px-2 font-medium">Modern Pivot (2019-2022)</td>
+<td class="py-4 px-2 text-secondary">Accessible / Warm</td>
+<td class="py-4 px-2">Medium (Gunning Fog 9)</td>
+<td class="py-4 px-2 font-label-caps text-[12px]">-2.1 <span class="material-symbols-outlined text-[14px] align-middle text-primary">trending_down</span></td>
+</tr>
+<tr class="bg-surface-container-low border-l-2 border-on-background">
+<td class="py-4 px-2 font-bold flex items-center gap-2">
+                                        Current Objective
+                                        <span class="bg-on-background text-on-primary text-[8px] font-label-caps px-1 py-[2px]">ACTIVE</span>
+</td>
+<td class="py-4 px-2 text-on-background font-medium">Resolute / Transparent</td>
+<td class="py-4 px-2 font-medium">Target (Gunning Fog 11)</td>
+<td class="py-4 px-2 font-label-caps text-[12px] text-tertiary">BASELINE</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bento Cell 4: Methodology Library (Spans 4 cols) -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-low border border-surface-variant p-0 flex flex-col">
+<div class="p-6 pb-4 border-b border-surface-variant">
+<h3 class="font-label-caps text-label-caps uppercase text-on-background tracking-widest">Active Frameworks</h3>
+</div>
+<div class="flex-1 flex flex-col p-4 gap-3">
+<!-- Framework Card 1 -->
+<div class="bg-surface border border-surface-variant p-4 hover:border-on-background cursor-pointer transition-colors group">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-lg text-[18px] font-bold group-hover:text-primary transition-colors">The Resilience Protocol</h4>
+<span class="material-symbols-outlined text-tertiary text-[18px]">verified_user</span>
+</div>
+<p class="font-body-md text-[13px] text-secondary leading-snug">Designed to absorb initial shockwaves and pivot focus toward structural recovery efforts.</p>
+</div>
+<!-- Framework Card 2 -->
+<div class="bg-surface border border-surface-variant p-4 hover:border-on-background cursor-pointer transition-colors group relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-primary"></div>
+<div class="flex justify-between items-start mb-2 pl-2">
+<h4 class="font-headline-lg text-[18px] font-bold group-hover:text-primary transition-colors">Transparency Loop</h4>
+<span class="material-symbols-outlined text-tertiary text-[18px]">sync</span>
+</div>
+<p class="font-body-md text-[13px] text-secondary leading-snug pl-2">Continuous, micro-update cadence to starve speculation and establish absolute narrative control.</p>
+</div>
+<!-- Framework Card 3 -->
+<div class="bg-surface border border-surface-variant p-4 hover:border-on-background cursor-pointer transition-colors group opacity-60">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-lg text-[18px] font-bold text-tertiary">Strategic Silence</h4>
+<span class="material-symbols-outlined text-tertiary text-[18px]">volume_off</span>
+</div>
+<p class="font-body-md text-[13px] text-tertiary leading-snug">Calculated withholding of comment to de-escalate fringe discourse. (Currently not advised).</p>
+</div>
+</div>
+<button class="w-full border-t border-surface-variant p-4 text-center text-label-caps font-label-caps uppercase text-secondary hover:text-on-background hover:bg-surface-container transition-colors">
+                        View Full Library
+                    </button>
+</div>
+</div>
+</main>
+</div>
+</body></html>

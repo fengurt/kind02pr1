@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Workflow Orchestrator - Aether PR</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;family=Newsreader:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "outline-variant": "#e5bdb7",
+                            "on-primary-fixed": "#410000",
+                            "on-secondary-container": "#636263",
+                            "on-secondary-fixed": "#1b1b1c",
+                            "error": "#ba1a1a",
+                            "primary-fixed": "#ffdad5",
+                            "inverse-on-surface": "#f2f0f0",
+                            "on-tertiary": "#ffffff",
+                            "on-surface-variant": "#5c403b",
+                            "secondary": "#5f5e5f",
+                            "surface-container-low": "#f5f3f3",
+                            "primary-fixed-dim": "#ffb4a8",
+                            "tertiary": "#565858",
+                            "on-primary-container": "#fff1ef",
+                            "inverse-primary": "#ffb4a8",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed-dim": "#c6c6c7",
+                            "surface-container": "#efeded",
+                            "on-primary": "#ffffff",
+                            "secondary-fixed": "#e5e2e3",
+                            "surface-dim": "#dbdad9",
+                            "surface-bright": "#fbf9f8",
+                            "on-secondary": "#ffffff",
+                            "on-tertiary-fixed": "#1a1c1c",
+                            "secondary-container": "#e2dfe0",
+                            "primary-container": "#d52b1e",
+                            "surface": "#fbf9f8",
+                            "inverse-surface": "#303031",
+                            "on-primary-fixed-variant": "#930001",
+                            "on-tertiary-fixed-variant": "#454747",
+                            "outline": "#906f6a",
+                            "on-background": "#1b1c1c",
+                            "on-secondary-fixed-variant": "#474647",
+                            "tertiary-container": "#6e7070",
+                            "surface-container-high": "#e9e8e7",
+                            "on-surface": "#1b1c1c",
+                            "surface-container-highest": "#e4e2e2",
+                            "on-error-container": "#93000a",
+                            "on-error": "#ffffff",
+                            "on-tertiary-container": "#f4f4f4",
+                            "error-container": "#ffdad6",
+                            "surface-variant": "#e4e2e2",
+                            "tertiary-fixed": "#e2e2e2",
+                            "background": "#fbf9f8",
+                            "primary": "#b10806",
+                            "surface-tint": "#bc160e",
+                            "secondary-fixed-dim": "#c8c6c7"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "24px",
+                            "margin-desktop": "64px",
+                            "margin-mobile": "16px",
+                            "unit": "4px",
+                            "container-max-width": "1440px"
+                    },
+                    "fontFamily": {
+                            "headline-lg-mobile": ["Hanken Grotesk"],
+                            "headline-lg": ["Hanken Grotesk"],
+                            "label-caps": ["Hanken Grotesk"],
+                            "editorial-md": ["Newsreader"],
+                            "body-md": ["Inter"],
+                            "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                            "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                            "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                            "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "800"}],
+                            "editorial-md": ["20px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                            "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                            "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Premium Swiss Layout Styles */
+        body {
+            background-color: #fbf9f8; /* background */
+            color: #1b1c1c; /* on-background */
+        }
+        
+        .swiss-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        @media (min-width: 768px) {
+            .swiss-grid {
+                grid-template-columns: repeat(8, 1fr);
+                gap: 16px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .swiss-grid {
+                grid-template-columns: repeat(12, 1fr);
+                gap: 24px;
+            }
+        }
+        
+        .module-border {
+            border: 1px solid #e4e2e2; /* surface-variant */
+        }
+        
+        .data-module {
+            background-color: #ffffff; /* surface-container-lowest */
+            border: 1px solid #e4e2e2;
+        }
+        
+        .progress-line {
+            height: 2px;
+            background-color: #e4e2e2;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #1b1c1c;
+            width: 65%; /* Example progress */
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        /* Micro-interactions */
+        .hover-lift {
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-2px);
+            border-color: #1b1c1c;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md min-h-screen flex flex-col md:flex-row antialiased">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex bg-surface-container-lowest dark:bg-inverse-surface text-primary dark:text-primary-fixed font-label-caps text-label-caps fixed left-0 top-0 h-full w-64 border-r border-secondary-container dark:border-on-surface-variant flex-col py-gutter transition-all duration-200 ease-in-out z-40">
+<div class="px-gutter mb-8">
+<h1 class="font-headline-lg text-headline-lg text-on-surface dark:text-inverse-on-surface mb-1 tracking-tighter">Aether Global</h1>
+<p class="text-on-secondary-container dark:text-on-tertiary-fixed-variant">Elite Tier</p>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="text-primary dark:text-primary-fixed font-bold border-r-2 border-primary bg-surface-container-high dark:bg-tertiary-container flex items-center px-gutter py-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined mr-3">grid_view</span>
+                Workspace
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter flex items-center py-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined mr-3">emergency</span>
+                Crisis Center
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter flex items-center py-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined mr-3">group</span>
+                AI Employees
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter flex items-center py-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined mr-3">analytics</span>
+                Media Audit
+            </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant px-gutter flex items-center py-3 hover:text-primary dark:hover:text-primary-fixed-dim hover:bg-surface-container dark:hover:bg-on-tertiary-fixed-variant" href="#">
+<span class="material-symbols-outlined mr-3">psychology</span>
+                Intelligence
+            </a>
+</div>
+<div class="px-gutter mt-auto flex flex-col gap-4">
+<button class="bg-on-surface text-surface w-full py-3 hover:bg-surface-variant hover:text-on-surface transition-colors font-label-caps border border-on-surface">New Simulation</button>
+<div class="flex flex-col gap-2 border-t border-surface-variant pt-4">
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant flex items-center py-2 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined mr-3">help</span>
+                    Support
+                </a>
+<a class="text-on-secondary-container dark:text-on-tertiary-fixed-variant flex items-center py-2 hover:text-primary dark:hover:text-primary-fixed-dim" href="#">
+<span class="material-symbols-outlined mr-3">history</span>
+                    Archive
+                </a>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed font-label-caps text-label-caps docked full-width top-0 border-b border-secondary-container dark:border-on-surface-variant flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop w-full sticky top-0 z-50">
+<div class="flex items-center">
+<span class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg tracking-tighter text-primary dark:text-primary-fixed mr-8">AETHER PR</span>
+</div>
+<div class="flex-1 flex items-center justify-start ml-4 hidden md:flex">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 transform -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-transparent border-b-2 border-surface-variant focus:border-primary focus:outline-none focus:ring-0 transition-colors font-label-caps text-label-caps placeholder:text-on-surface-variant" placeholder="SEARCH WORKSPACE" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:bg-secondary-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150 p-2 cursor-pointer active:scale-95 flex items-center justify-center rounded-none">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:bg-secondary-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150 p-2 cursor-pointer active:scale-95 flex items-center justify-center rounded-none">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="hidden md:block bg-on-surface text-surface px-6 py-2 hover:bg-surface-variant hover:text-on-surface transition-colors font-label-caps border border-on-surface">Deploy Agent</button>
+<div class="w-8 h-8 bg-surface-variant overflow-hidden border border-on-surface">
+<img alt="Chief Communications Officer Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a female executive in a modern, well-lit office setting. She is wearing a tailored charcoal suit and looking confidently at the camera. The lighting is soft and bright, emphasizing a pristine, corporate aesthetic with a white background. Deep black accents and sharp contrasts convey authority and precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFKrReMrdGZy3nWR2VdhAbKl3AzlvDMygq2jojrtwC3YNTbApdvZmZxSn3PH3JPeBmXPW1RmuGVSR0Nzf_q8LkFZBaVwMa56Ey2qk8jU31B7qcExO-CoyHFoOSdz1bnFqNvyFLZ8ye8yjHPKTAMkHWURbfgFSnQz7ItvgYxLGP0yyGNKGnN1uHEvd47tboXz9Nq0O2RA4Nd59fr8kWTNlNYkIUGmeQlN4J5aAt7iRBLhca89nBMclCOD-WnV5aojTPle1zFo6j_fU"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 p-margin-mobile md:p-margin-desktop w-full max-w-container-max-width mx-auto">
+<!-- Header Section -->
+<div class="mb-12 border-b border-surface-variant pb-8">
+<div class="flex justify-between items-end mb-4">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">CAMPAIGN INITIATIVE ALPHA</p>
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Workflow Orchestrator</h2>
+</div>
+<div class="flex items-center gap-4">
+<span class="flex items-center text-sm font-medium text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary mr-2"></span> Active Pipeline
+                        </span>
+<button class="border border-on-surface text-on-surface px-4 py-2 font-label-caps hover:bg-on-surface hover:text-surface transition-colors">EXPORT LOG</button>
+</div>
+</div>
+<p class="font-editorial-md text-editorial-md text-on-secondary-container max-w-3xl">Monitoring real-time execution of the 'Global Sustain' initiative across 4 strategic nodes. Estimated time to completion: 14 hours.</p>
+</div>
+<!-- Pipeline Orchestrator Canvas -->
+<div class="relative mb-16">
+<!-- Global Progress Bar -->
+<div class="w-full mb-8">
+<div class="flex justify-between font-label-caps text-label-caps text-on-surface-variant mb-2">
+<span>PIPELINE PROGRESS</span>
+<span>65% COMPLETE</span>
+</div>
+<div class="progress-line w-full">
+<div class="progress-fill"></div>
+</div>
+</div>
+<!-- Horizontal Step Layout -->
+<div class="flex flex-col xl:flex-row gap-6 relative">
+<!-- Step 1: Strategy Brief (Completed) -->
+<div class="flex-1 data-module p-6 hover-lift border-t-2 border-t-on-surface relative">
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center justify-center w-8 h-8 bg-surface-variant text-on-surface font-label-caps border border-on-surface">01</div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim icon-fill">check_circle</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-2">STRATEGY BRIEF</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 h-12 overflow-hidden">Initial parameters loaded. Core messaging pillars established based on Q3 sentiment analysis.</p>
+<div class="space-y-3 border-t border-surface-variant pt-4 mt-auto">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Status</span>
+<span class="font-medium text-on-surface">Completed</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Agent</span>
+<span class="font-medium text-on-surface">Insight-AI</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Timestamp</span>
+<span class="font-mono text-xs text-on-surface-variant">08:42:11 UTC</span>
+</div>
+</div>
+</div>
+<!-- Step 2: AI Creative Draft (Completed) -->
+<div class="flex-1 data-module p-6 hover-lift border-t-2 border-t-on-surface relative">
+<!-- Connecting line for desktop -->
+<div class="hidden xl:block absolute top-10 -left-6 w-6 h-[1px] bg-surface-variant"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center justify-center w-8 h-8 bg-surface-variant text-on-surface font-label-caps border border-on-surface">02</div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim icon-fill">check_circle</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-2">AI CREATIVE DRAFT</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 h-12 overflow-hidden">Generation of 14 press release variants and 42 social media permutations tailored for key markets.</p>
+<div class="space-y-3 border-t border-surface-variant pt-4 mt-auto">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Status</span>
+<span class="font-medium text-on-surface">Completed</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Agent</span>
+<span class="font-medium text-on-surface">Creative-AI</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Timestamp</span>
+<span class="font-mono text-xs text-on-surface-variant">09:15:44 UTC</span>
+</div>
+</div>
+</div>
+<!-- Step 3: Human Review (Active) -->
+<div class="flex-1 data-module p-6 border-t-4 border-t-primary relative shadow-[0_0_0_1px_rgba(177,8,6,0.2)]">
+<!-- Connecting line for desktop -->
+<div class="hidden xl:block absolute top-10 -left-6 w-6 h-[1px] bg-surface-variant"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center justify-center w-8 h-8 bg-primary text-surface font-label-caps">03</div>
+<span class="flex items-center text-xs font-bold text-primary tracking-widest uppercase">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse mr-2"></span> Analyzing
+                            </span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-2">HUMAN REVIEW</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 h-12 overflow-hidden">Pending approval from Lead CCO. Risk assessment flagged 2 phrasing concerns in Variant C.</p>
+<div class="space-y-3 border-t border-surface-variant pt-4 mt-auto">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Status</span>
+<span class="font-medium text-primary">Awaiting Action</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Assignee</span>
+<span class="font-medium text-on-surface flex items-center">
+<div class="w-4 h-4 rounded-full bg-surface-variant border border-on-surface mr-2 overflow-hidden">
+<img alt="Reviewer" class="w-full h-full object-cover" data-alt="A tight crop of a professional headshot of a female executive in a modern office, wearing a charcoal suit. Bright, corporate lighting against a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZxQBe6u9UF2RfYqIH-EIYrLPKdLkzacXu3iNJoZzuIMhLqG6lxmydkkFq_81CgXHAsnYl4klsoudgnyA5-c4cy9zZsBARfeCo_2AyILaT_elr_XzgWYEdt2q7aZw2UNflZekfQK79dPlw1VVSpVHazWJa-pt1HfF6VnO7ciBjqZmip_A3hrnY-G1m8fvZlSJa5_Y4SgQSJS_NzPpuGQO1FIA5hSnDjAqxj6IaR34qkVSqT-XpT10_i4Qbla2LkiXlRHvQ9Y9cmJ4"/>
+</div>
+                                    Sarah J.
+                                </span>
+</div>
+<button class="w-full mt-2 bg-on-surface text-surface py-2 font-label-caps text-xs hover:bg-surface-variant hover:text-on-surface transition-colors border border-on-surface">REVIEW DRAFTS</button>
+</div>
+</div>
+<!-- Step 4: Global Distribution (Pending) -->
+<div class="flex-1 data-module p-6 border-t-2 border-t-surface-variant opacity-60 relative">
+<!-- Connecting line for desktop -->
+<div class="hidden xl:block absolute top-10 -left-6 w-6 h-[1px] bg-surface-variant"></div>
+<div class="flex justify-between items-start mb-6">
+<div class="flex items-center justify-center w-8 h-8 bg-surface-container-low text-on-surface-variant font-label-caps border border-surface-variant">04</div>
+<span class="material-symbols-outlined text-surface-variant">schedule</span>
+</div>
+<h3 class="font-label-caps text-label-caps text-on-surface mb-2">GLOBAL DISTRIBUTION</h3>
+<p class="font-body-md text-sm text-on-surface-variant mb-6 h-12 overflow-hidden">Automated dispatch to 12 wire services and 4 distinct social channels simultaneously.</p>
+<div class="space-y-3 border-t border-surface-variant pt-4 mt-auto">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Status</span>
+<span class="font-medium text-on-surface-variant">Locked</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Agent</span>
+<span class="font-medium text-on-surface-variant">Dispatch-AI</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Est. Launch</span>
+<span class="font-mono text-xs text-on-surface-variant">TBD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid: Node Details -->
+<div class="swiss-grid mt-12 border-t border-surface-variant pt-12">
+<div class="col-span-4 md:col-span-8 lg:col-span-12 mb-4">
+<h3 class="font-label-caps text-label-caps text-on-surface">ACTIVE NODE DIAGNOSTICS</h3>
+</div>
+<!-- Current Action Details -->
+<div class="col-span-4 md:col-span-4 lg:col-span-8 data-module p-6 min-h-[300px] flex flex-col justify-between hover-lift">
+<div>
+<div class="flex justify-between items-center mb-6 border-b border-surface-variant pb-2">
+<span class="font-label-caps text-xs text-on-surface-variant">HUMAN REVIEW TASK</span>
+<span class="material-symbols-outlined text-on-surface">fact_check</span>
+</div>
+<h4 class="font-editorial-md text-editorial-md text-on-surface mb-4">Risk Assessment Flag: Phrasing Conflict in Variant C</h4>
+<p class="text-on-secondary-container text-sm mb-6 max-w-2xl">The AI Sentiment Analysis Engine has detected a 72% probability that the phrasing "aggressive expansion" in Paragraph 3, Variant C may trigger negative reactions in the EMEA market based on historical PR crises within the tech sector over the past 24 months. Alternative phrasing "strategic scaling" is recommended.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-primary text-surface px-6 py-2 font-label-caps border border-primary hover:bg-surface hover:text-primary transition-colors">APPROVE ALTERNATIVE</button>
+<button class="bg-surface text-on-surface px-6 py-2 font-label-caps border border-surface-variant hover:border-on-surface transition-colors">REJECT &amp; KEEP ORIGINAL</button>
+</div>
+</div>
+<!-- Agent Status -->
+<div class="col-span-4 md:col-span-4 lg:col-span-4 data-module p-6 flex flex-col hover-lift">
+<div class="flex justify-between items-center mb-6 border-b border-surface-variant pb-2">
+<span class="font-label-caps text-xs text-on-surface-variant">DEPLOYED AGENTS</span>
+<span class="material-symbols-outlined text-on-surface">smart_toy</span>
+</div>
+<div class="space-y-4 flex-1">
+<div class="flex items-center justify-between border-b border-surface-variant pb-3">
+<div class="flex items-center">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim mr-3"></div>
+<span class="text-sm font-medium">Insight-AI</span>
+</div>
+<span class="text-xs text-on-surface-variant">Standby</span>
+</div>
+<div class="flex items-center justify-between border-b border-surface-variant pb-3">
+<div class="flex items-center">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim mr-3"></div>
+<span class="text-sm font-medium">Creative-AI</span>
+</div>
+<span class="text-xs text-on-surface-variant">Standby</span>
+</div>
+<div class="flex items-center justify-between border-b border-surface-variant pb-3">
+<div class="flex items-center">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse mr-3"></div>
+<span class="text-sm font-medium">Risk-AI</span>
+</div>
+<span class="text-xs font-bold text-primary">Monitoring</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center">
+<div class="w-2 h-2 rounded-full bg-surface-variant mr-3"></div>
+<span class="text-sm font-medium text-on-surface-variant">Dispatch-AI</span>
+</div>
+<span class="text-xs text-on-surface-variant">Offline</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden bg-surface dark:bg-surface-dim text-primary dark:text-primary-fixed font-label-caps text-label-caps border-t border-secondary-container dark:border-on-surface-variant flex justify-around items-center h-16 w-full fixed bottom-0 z-50">
+<a class="flex flex-col items-center justify-center w-full h-full text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:bg-secondary-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1">grid_view</span>
+<span class="text-[10px] leading-none">Workspace</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:bg-secondary-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1">emergency</span>
+<span class="text-[10px] leading-none">Crisis</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-primary dark:text-primary-fixed bg-surface-container-high dark:bg-tertiary-container border-t-2 border-primary transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1">group</span>
+<span class="text-[10px] leading-none">Agents</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:bg-secondary-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1">analytics</span>
+<span class="text-[10px] leading-none">Audit</span>
+</a>
+<a class="flex flex-col items-center justify-center w-full h-full text-on-secondary-container dark:text-on-tertiary-fixed-variant hover:bg-secondary-container dark:hover:bg-on-tertiary-fixed-variant transition-colors duration-150 active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1">psychology</span>
+<span class="text-[10px] leading-none">Intel</span>
+</a>
+</nav>
+</body></html>
