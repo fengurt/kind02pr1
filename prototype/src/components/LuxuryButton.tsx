@@ -28,14 +28,16 @@ export function LuxuryButton({
   }
 
   if (variant === 'primary') {
-    const classNames = `group relative h-12 overflow-hidden border border-foreground px-10 text-overline text-background transition-shadow duration-500 hover:shadow-[0_8px_24px_rgba(0,0,0,0.25)] inline-flex items-center justify-center ${className}`
+    const classNames = `group relative h-12 overflow-hidden border border-foreground px-10 text-overline transition-shadow duration-500 hover:shadow-[0_8px_24px_rgba(0,0,0,0.25)] inline-flex items-center justify-center ${className}`
     const inner = (
       <>
         <span
           className="absolute inset-0 bg-accent -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:translate-x-0"
           aria-hidden
         />
-        <span className="relative z-10 flex items-center justify-center gap-2">{children}</span>
+        <span className="relative z-10 flex items-center justify-center gap-2 text-foreground transition-colors duration-500 group-hover:text-background group-disabled:text-muted-foreground">
+          {children}
+        </span>
       </>
     )
     if (to) {

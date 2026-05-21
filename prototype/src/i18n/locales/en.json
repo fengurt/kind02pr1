@@ -292,14 +292,15 @@
     "openSettings": "TableAI API Settings",
     "keyConfigured": "API key set",
     "keyMissing": "API key required",
+    "apiUnreachableTitle": "Backend API not ready (port or proxy misconfiguration)",
     "frameworkSection": "Narrative Framework",
-    "inputsSection": "Dynamic Variables",
-    "required": "Required",
+    "tryLuck": "Try your luck",
+    "inputsSection": "Variables",
     "generate": "Generate Copy",
     "generating": "Generating…",
     "stop": "Stop",
     "outputTitle": "Draft Output",
-    "outputEmpty": "Select a framework, fill all variables, configure your TableAI API key, then generate.",
+    "outputEmpty": "Fill variables or tap Try your luck, set TableAI API key, then generate.",
     "loadingHint": "CBO is composing with your framework and live variables…",
     "charCount": "{{count}} characters",
     "copy": "Copy",
@@ -338,11 +339,8 @@
       "data": "Model, config, verified metrics…"
     },
     "errors": {
-      "target": "Deliverable is required.",
-      "context": "Context feed is required.",
-      "insight": "Insight feed is required.",
-      "data": "Product data feed is required.",
-      "apiKey": "Open TableAI API Settings and enter your key (contact administrator)."
+      "apiKey": "Open TableAI API Settings and enter your key (contact administrator).",
+      "apiUnreachable": "Cannot reach KiND API — fix API port and Vite proxy, then run ./scripts/check-stack.sh"
     },
     "settings": {
       "title": "TableAI API",

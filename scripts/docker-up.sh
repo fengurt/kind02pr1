@@ -2,6 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=lib/validate-health.sh
+source "$ROOT/scripts/lib/validate-health.sh"
 cd "$ROOT"
 
 if [ ! -f .env ] && [ -f deploy/env.example ]; then
@@ -19,11 +21,12 @@ if [ -f .env ]; then
 fi
 
 for _ in $(seq 1 40); do
-  if curl -sf "http://127.0.0.1:${PORT}/api/health" >/dev/null 2>&1; then
+  if validate_kind_api "http://127.0.0.1:${PORT}" "Docker" 2>/dev/null; then
     break
   fi
   sleep 1
 done
+validate_kind_api "http://127.0.0.1:${PORT}" "Docker" || exit 1
 
 URL="http://localhost:${PORT}"
 echo "KiND.PRers is up: ${URL}"

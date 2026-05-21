@@ -6,10 +6,15 @@ import { fileURLToPath } from 'node:url'
 import { openDatabase, resolveDbPath, runMigrations } from './db.js'
 import { cboRouter } from './routes/cbo.js'
 import { getTableAiModels } from './config/tableai.js'
+import {
+  KIND_PRERS_API_SCHEMA_VERSION,
+  KIND_PRERS_SERVICE_ID,
+} from './constants.js'
 import { llmProxyRouter } from './routes/llm-proxy.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const PORT = Number(process.env.PORT) || 8080
+/** Default 8787 for local dev — macOS often has R/other apps on 8080 */
+const PORT = Number(process.env.PORT) || 8787
 const STATIC_DIR = process.env.STATIC_DIR ?? path.join(process.cwd(), 'public')
 
 const dbPath = resolveDbPath()
@@ -19,6 +24,11 @@ runMigrations(db)
 const app = express()
 app.use(cors())
 app.use(express.json({ limit: '2mb' }))
+
+app.use('/api', (_req, res, next) => {
+  res.setHeader('X-Kind-Prers-Service', KIND_PRERS_SERVICE_ID)
+  next()
+})
 
 app.use((req, res, next) => {
   const start = Date.now()
@@ -39,7 +49,9 @@ app.get('/api/health', (_req, res) => {
   const stats = fs.existsSync(dbPath) ? fs.statSync(dbPath) : null
   res.json({
     ok: true,
-    service: 'kind-prers',
+    service: KIND_PRERS_SERVICE_ID,
+    serviceId: KIND_PRERS_SERVICE_ID,
+    schemaVersion: KIND_PRERS_API_SCHEMA_VERSION,
     database: dbPath,
     databaseBytes: stats?.size ?? 0,
     tableaiConfigured: Boolean(

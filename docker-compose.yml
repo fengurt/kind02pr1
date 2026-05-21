@@ -19,9 +19,9 @@ services:
       DATABASE_PATH: /data/kind-prers.sqlite
       STATIC_DIR: /app/public
       TABLEAI_API_KEY: ${TABLEAI_API_KEY:-}
-      TABLEAI_BASE_URL: ${TABLEAI_BASE_URL:-}
-      TABLEAI_MODEL_DEFAULT: ${TABLEAI_MODEL_DEFAULT:-claude-opus-4.6}
-      TABLEAI_MODEL_FALLBACK: ${TABLEAI_MODEL_FALLBACK:-chatgpt-5.5}
+      TABLEAI_BASE_URL: ${TABLEAI_BASE_URL:-https://api.n1n.ai/v1}
+      TABLEAI_MODEL_DEFAULT: ${TABLEAI_MODEL_DEFAULT:-claude-opus-4-6}
+      TABLEAI_MODEL_FALLBACK: ${TABLEAI_MODEL_FALLBACK:-gpt-5-chat-latest}
     volumes:
       - kind-prers-data:/data
     restart: unless-stopped
@@ -31,7 +31,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:8080/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+          "fetch('http://127.0.0.1:8080/api/health').then(async r=>{const j=await r.json();process.exit(r.ok&&j.service==='kind-prers'?0:1)}).catch(()=>process.exit(1))",
         ]
       interval: 30s
       timeout: 5s
