@@ -1,0 +1,357 @@
+{
+  "brand": {
+    "product": "KiND.PRers",
+    "org": "KiND.PRers",
+    "tier": "Alpine Command",
+    "mandate": "Active Mandate",
+    "mandateTitle": "Global Service Continuity"
+  },
+  "nav": {
+    "mandate": "Command",
+    "commandCenter": "Command Center",
+    "playbooks": "Playbooks",
+    "crisisCenter": "Crisis Response",
+    "intelligence": "Narrative Intel",
+    "brandVoice": "Stakeholder Voice",
+    "workflow": "Execution",
+    "frameworks": "Frameworks",
+    "methodology": "PR Methodology",
+    "roster": "Digital Roster",
+    "support": "Support",
+    "archive": "Archive",
+    "newSimulation": "Launch Playbook",
+    "deployAgent": "Deploy Agent",
+    "brandZones": "Brand Zones"
+  },
+  "playbook": {
+    "title": "PR Excellence Loop",
+    "subtitle": "End-to-end mandate flow for high-stakes communications",
+    "steps": {
+      "detect": { "label": "Detect", "desc": "Signal triage & narrative velocity" },
+      "frame": { "label": "Frame", "desc": "Apply SCCT & reputation frameworks" },
+      "formulate": { "label": "Formulate", "desc": "Message architecture & voice" },
+      "clear": { "label": "Clear", "desc": "Executive & legal clearance" },
+      "deploy": { "label": "Deploy", "desc": "Orchestrated multi-channel release" }
+    },
+    "continue": "Continue to {{step}}",
+    "currentPhase": "Phase {{n}} of 5"
+  },
+  "scenarios": {
+    "title": "High-Value Scenarios",
+    "subtitle": "Board-level PR mandates with pre-wired agent orchestration",
+    "crisis": {
+      "title": "Crisis Command",
+      "desc": "DEFCON triage, holding statements, stakeholder escalation within the golden hour.",
+      "value": "Golden Hour"
+    },
+    "narrative": {
+      "title": "Narrative War Room",
+      "desc": "Discourse mapping, competitor amplification detection, protocol activation.",
+      "value": "Real-time"
+    },
+    "executive": {
+      "title": "Executive Authority",
+      "desc": "C-suite voice calibration, empathy mapping, authority without arrogance.",
+      "value": "C-Suite"
+    },
+    "reputation": {
+      "title": "Reputation Defense",
+      "desc": "Multi-agent pipeline from intake through legal review to controlled distribution.",
+      "value": "End-to-end"
+    }
+  },
+  "command": {
+    "title": "Command Center",
+    "subtitle": "Situational awareness for the active mandate — sentiment, agents, and playbook readiness.",
+    "readiness": "Playbook Readiness",
+    "readinessScore": "87%",
+    "activeMandate": "Mandate Status",
+    "mandateStatus": "DEFCON 2 — Crisis Response",
+    "nextAction": "Recommended Next",
+    "nextActionDesc": "Complete Stakeholder Map before holding statement clearance.",
+    "goTo": "Open Playbook"
+  },
+  "stakeholders": {
+    "title": "Stakeholder Matrix",
+    "subtitle": "Prioritize audiences by influence × urgency (SCCT-aligned)",
+    "tiers": {
+      "board": "Board & Investors",
+      "media": "Tier-1 Media",
+      "regulators": "Regulators & Policy",
+      "public": "Public & Social"
+    },
+    "impact": { "critical": "Critical", "high": "High", "medium": "Medium" }
+  },
+  "actions": {
+    "filter": "Filter",
+    "deployNewAgent": "Deploy Agent",
+    "intervene": "Intervene",
+    "reviewWork": "Review Draft",
+    "viewLogs": "Audit Trail",
+    "notifications": "Alerts",
+    "settings": "Settings",
+    "approve": "Approve for Release",
+    "simulate": "Run Simulation"
+  },
+  "teamHub": {
+    "title": "Digital Roster",
+    "subtitle": "Specialized agents assigned to the active mandate.",
+    "globalSentiment": "Reputation Index",
+    "sentimentDelta": "+2.4% vs baseline",
+    "avgResponse": "Response Latency",
+    "responseTarget": "SLA < 2s",
+    "activeOperations": "Live Operations",
+    "crisisMitigation": "Crisis Mitigation",
+    "contentGeneration": "Narrative Drafting",
+    "mediaMonitoring": "Signal Monitoring",
+    "active": "{{count}} live",
+    "infinite": "Always-on",
+    "crisisBanner": "Crisis Protocol Active",
+    "deployAgentTitle": "Deploy Specialist",
+    "deployAgentDesc": "Assign a digital employee from the KiND.PRers capability library.",
+    "health": "Operational",
+    "currentTask": "Current Assignment",
+    "agents": {
+      "aria": {
+        "name": "Aria",
+        "role": "Crisis Lead",
+        "tier": "Tier 1",
+        "task": "Neutralizing supply-chain narrative on Platform X; holding statement v3 in clearance."
+      },
+      "bastian": {
+        "name": "Bastian",
+        "role": "Narrative Architect",
+        "badge": "Voice",
+        "task": "Q3 resilience messaging variants — board-safe vs. public-facing splits."
+      },
+      "chloe": {
+        "name": "Chloe",
+        "role": "Signal Analyst",
+        "badge": "Intel",
+        "task": "14,200 sources scanned; competitor amplification flagged in EU trade press."
+      }
+    }
+  },
+  "crisis": {
+    "title": "Crisis Response Playbook",
+    "subtitle": "Golden-hour protocol: triage → stakeholder map → holding statement → controlled release.",
+    "incident": "ACTIVE INCIDENT — GLOBAL OUTAGE",
+    "defcon": "DEFCON 2",
+    "goldenHour": "Golden Hour",
+    "timeRemaining": "42m remaining",
+    "sentimentIndex": "Public Sentiment",
+    "liveFeed": "Signal Stream",
+    "recommendedActions": "Priority Actions",
+    "draftStatement": "Draft Holding Statement",
+    "escalateLegal": "Legal & Compliance Review",
+    "pauseCampaigns": "Halt Paid Amplification",
+    "checklist": {
+      "triage": "Incident triage complete",
+      "stakeholders": "Stakeholder map validated",
+      "holding": "Holding statement drafted",
+      "approval": "Executive clearance pending"
+    },
+    "feedItems": {
+      "item1": "Tier-1 outlet: EU service disruption — narrative velocity +340%.",
+      "item2": "Executive hashtag: mixed sentiment −62%; bot amplification suspected.",
+      "item3": "Competitor trade press: outage framed as systemic reliability failure."
+    }
+  },
+  "workflow": {
+    "title": "Execution Orchestrator",
+    "subtitle": "Multi-agent pipeline with legal hold gates and channel-specific distribution.",
+    "pipeline": "Active Pipeline — Reputation Defense",
+    "stage": "Gate {{n}}",
+    "stages": {
+      "intake": "Intake & Classification",
+      "draft": "Narrative Drafting",
+      "review": "Executive + Legal",
+      "publish": "Controlled Distribution"
+    },
+    "status": { "running": "In Progress", "queued": "Awaiting", "complete": "Cleared" }
+  },
+  "brandVoice": {
+    "title": "Stakeholder Voice Lab",
+    "subtitle": "Calibrate tone per audience tier before any external release.",
+    "audience": "Target Audience",
+    "audiences": { "board": "Board", "media": "Media", "public": "Public" },
+    "toneMatrix": "Voice Calibration",
+    "axes": {
+      "formal": "Formal",
+      "casual": "Accessible",
+      "bold": "Decisive",
+      "restrained": "Measured"
+    },
+    "preview": "Draft Preview",
+    "sampleDraft": "We are restoring full service across all regions with full operational transparency. Verified updates will be issued on the hour until resolution.",
+    "principle": "Radical Clarity — one fact per sentence, no speculation."
+  },
+  "intelligence": {
+    "title": "Narrative Intelligence",
+    "subtitle": "Discourse topology, narrative velocity, and protocol triggers across global media.",
+    "volume": "Discourse Volume",
+    "velocity": "Narrative Velocity",
+    "risk": "Reputation Risk",
+    "activate": "Activate Protocol",
+    "protocols": {
+      "resilience": "Resilience Protocol",
+      "transparency": "Transparency Loop",
+      "silence": "Strategic Silence"
+    },
+    "protocolDesc": {
+      "resilience": "Acknowledge harm, commit to remedy, demonstrate structural change.",
+      "transparency": "Fact cadence every 60min; no speculation; single source of truth.",
+      "silence": "Withhold comment until legal clearance; avoid reactive engagement."
+    }
+  },
+  "methodology": {
+    "title": "PR Methodology Library",
+    "subtitle": "Canonical frameworks for board-level communications under reputational stress.",
+    "pillar": "Pillar {{n}}",
+    "pillars": {
+      "clarity": "Radical Clarity",
+      "empathy": "Stakeholder Empathy",
+      "authority": "Executive Authority"
+    },
+    "frameworks": {
+      "scct": "Situational Crisis CT",
+      "resilience": "Resilience Protocol",
+      "transparency": "Transparency Loop",
+      "silence": "Strategic Silence"
+    },
+    "frameworkDesc": {
+      "scct": "Match response strategy to crisis type: victim, accidental, preventable.",
+      "resilience": "Repair trust through accountability + visible remediation.",
+      "transparency": "Controlled fact release; starve speculation.",
+      "silence": "Disciplined non-comment when facts are incomplete."
+    },
+    "score": "Framework Alignment"
+  },
+  "brands": {
+    "zoneTitle": "Brand Zones",
+    "zoneSubtitle": "Dedicated command environments per marque — digital experts, methodology, and skill agents.",
+    "enterZone": "Enter Zone",
+    "zoneOne": "Zone 01",
+    "voyah": {
+      "name": "VOYAH · 岚图",
+      "tagline": "淡 · 静 · 雅 — New mainstream luxury, Chinese intelligent mobility",
+      "dna": "淡静雅",
+      "hubTitle": "VOYAH Brand Command",
+      "hubSubtitle": "Digital CBO, narrative frameworks, and encrypted skill agent for board-level PR.",
+      "tabs": {
+        "overview": "Overview",
+        "experts": "Digital Experts",
+        "methodology": "Methodology",
+        "skill": "Skill Agent"
+      },
+      "overview": {
+        "brandSoul": "Brand Soul (Static Base)",
+        "frameworks": "Three Narrative Frameworks",
+        "invoke": "Invoke Agent",
+        "openCbo": "Open Brand Voice Studio"
+      },
+      "experts": {
+        "title": "Digital Expert Avatars",
+        "subtitle": "Specialized agents mapped to Frameworks A / B / C and CBO orchestration.",
+        "deploy": "Wake Agent",
+        "standby": "Standby",
+        "openCboStudio": "Open CBO Voice Studio"
+      },
+      "methodology": {
+        "title": "VOYAH PR Methodology",
+        "subtitle": "Structured from Skill MD — select framework before any draft.",
+        "steps": "Steps",
+        "guardrails": "Red Lines",
+        "dynamicVars": "Dynamic Variables (required feed)"
+      },
+      "skill": {
+        "title": "Skill Agent Invocation",
+        "subtitle": "Decouple fixed frameworks from live market variables. Quality = your prompt feed.",
+        "publicView": "Frontend Safe View",
+        "encrypted": "Encrypted Payload",
+        "decrypt": "Decode Structure",
+        "fullArchive": "Operator Archive (Full MD)",
+        "downloadFull": "Download SKILL.full.md",
+        "maskedNote": "Sensitive examples, competitor references, and prompt bodies are redacted in UI.",
+        "checklistTitle": "Pre-flight Checklist",
+        "promptBuilder": "Prompt Builder",
+        "copyPrompt": "Copy Template",
+        "runtimeTitle": "Runtime Logic",
+        "variableDimensions": "Three feed dimensions",
+        "agentPackHint": "Full agent skill pack (system prompt, operator handbook, feed templates) at:"
+      }
+    }
+  },
+  "language": { "label": "Language" },
+  "voyahCbo": {
+    "pageTitle": "VOYAH Brand Voice · Digital CBO",
+    "pageSubtitle": "Frameworks A/B/C unchanged · powered by TableAI API · key stored only in this browser.",
+    "backToHub": "VOYAH Brand Command",
+    "status": "Agent Online",
+    "role": "Chief Digital Brand PR Strategist",
+    "openSettings": "TableAI API Settings",
+    "keyConfigured": "API key set",
+    "keyMissing": "API key required",
+    "frameworkSection": "Narrative Framework",
+    "inputsSection": "Dynamic Variables",
+    "required": "Required",
+    "generate": "Generate Copy",
+    "generating": "Generating…",
+    "stop": "Stop",
+    "outputTitle": "Draft Output",
+    "outputEmpty": "Select a framework, fill all variables, configure your TableAI API key, then generate.",
+    "loadingHint": "CBO is composing with your framework and live variables…",
+    "charCount": "{{count}} characters",
+    "copy": "Copy",
+    "copied": "Copied",
+    "wordsUnit": "words",
+    "frameworks": {
+      "A": {
+        "title": "Framework A · Pain-Point Penetration",
+        "desc": "Launch, specs, pre-sale — empathy → metaphor → micro-data → value lift"
+      },
+      "B": {
+        "title": "Framework B · System Defense",
+        "desc": "Price war, attacks, milestones — high ground → system power → certainty"
+      },
+      "C": {
+        "title": "Framework C · National Craft Narrative",
+        "desc": "Policy, overseas shows — state-team identity → strategy → cultural export"
+      }
+    },
+    "fields": {
+      "target": "Deliverable",
+      "wordCount": "Length",
+      "context": "News & industry context",
+      "insight": "Customer insight & UGC",
+      "data": "Product data & battle report"
+    },
+    "hints": {
+      "context": "Macro news, competitor moves, policy — no fabrication.",
+      "insight": "NPS, focus groups, social sentiment, dealer feedback.",
+      "data": "Specs, tests, sales — only facts you provide."
+    },
+    "placeholders": {
+      "target": "e.g. WeChat long-form · press release · CEO speech",
+      "context": "Industry context this week…",
+      "insight": "Latest audience insights…",
+      "data": "Model, config, verified metrics…"
+    },
+    "errors": {
+      "target": "Deliverable is required.",
+      "context": "Context feed is required.",
+      "insight": "Insight feed is required.",
+      "data": "Product data feed is required.",
+      "apiKey": "Open TableAI API Settings and enter your key (contact administrator)."
+    },
+    "settings": {
+      "title": "TableAI API",
+      "contactAdmin": "Contact your administrator for a TableAI API key.",
+      "apiKey": "TableAI API Key",
+      "apiKeyPlaceholder": "Paste key",
+      "save": "Save",
+      "saved": "Saved",
+      "close": "Close"
+    }
+  }
+}

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYAH Digital CBO</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --dark: #0d0d0d;
+    --panel: #141414;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #e8e8e8;
+    --muted: #888;
+    --red: #c0392b;
+  }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--panel);
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 1px;
+  }
+  header h1 { font-size: 15px; font-weight: 600; color: var(--gold); letter-spacing: 2px; }
+  header p { font-size: 11px; color: var(--muted); margin-top: 2px; letter-spacing: 1px; }
+  .status-dot {
+    margin-left: auto;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--muted);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #27ae60; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* LAYOUT */
+  .workspace {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 73px);
+  }
+
+  /* LEFT PANEL */
+  .left-panel {
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    background: var(--panel);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  /* FRAMEWORK SELECTOR */
+  .framework-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .fw-tab {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all .2s;
+    background: var(--card);
+  }
+  .fw-tab:hover { border-color: var(--gold); }
+  .fw-tab.active { border-color: var(--gold); background: rgba(201,169,110,.08); }
+  .fw-tab-header { display: flex; align-items: center; gap: 8px; }
+  .fw-badge {
+    width: 22px; height: 22px; border-radius: 4px;
+    background: var(--gold); color: #000;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fw-tab.active .fw-badge { background: var(--gold); }
+  .fw-tab-name { font-size: 13px; font-weight: 600; }
+  .fw-tab-desc { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  /* INPUTS */
+  .input-group { display: flex; flex-direction: column; gap: 6px; }
+  .input-label {
+    font-size: 12px; font-weight: 600; color: var(--gold-light);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .required-tag {
+    font-size: 9px; background: rgba(192,57,43,.25);
+    color: #e74c3c; padding: 1px 5px; border-radius: 3px; font-weight: 500;
+  }
+  .input-hint { font-size: 10px; color: var(--muted); line-height: 1.5; }
+  textarea, input[type=text], select {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    padding: 10px 12px;
+    resize: vertical;
+    outline: none;
+    transition: border-color .2s;
+    line-height: 1.6;
+  }
+  textarea:focus, input:focus, select:focus { border-color: var(--gold); }
+  select option { background: var(--card); }
+
+  /* GENERATE BTN */
+  .gen-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #c9a96e, #a07840);
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity .2s, transform .1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .gen-btn:hover { opacity: .9; }
+  .gen-btn:active { transform: scale(.98); }
+  .gen-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* RIGHT PANEL */
+  .right-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .output-header {
+    padding: 16px 28px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+  }
+  .output-header-left { display: flex; align-items: center; gap: 10px; }
+  .output-title { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .word-count { font-size: 11px; color: var(--muted); background: var(--card); padding: 3px 10px; border-radius: 20px; }
+  .copy-btn {
+    font-size: 11px; padding: 6px 14px;
+    border: 1px solid var(--border); border-radius: 5px;
+    background: transparent; color: var(--muted);
+    cursor: pointer; transition: all .2s; font-family: inherit;
+  }
+  .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .output-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 36px;
+  }
+  .placeholder {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    opacity: .3;
+  }
+  .placeholder-icon { font-size: 40px; }
+  .placeholder-text { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.8; }
+
+  .output-content {
+    font-size: 15px;
+    line-height: 2;
+    color: #d8d8d8;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .output-content .typing-cursor {
+    display: inline-block;
+    width: 2px; height: 16px;
+    background: var(--gold);
+    margin-left: 2px;
+    animation: blink .7s infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* GUARDRAILS NOTICE */
+  .guardrails {
+    padding: 10px 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: #555;
+    background: var(--panel);
+  }
+  .guardrails span { color: #c0392b; font-size: 12px; }
+
+  /* ERROR */
+  .error-msg {
+    color: #e74c3c;
+    font-size: 13px;
+    background: rgba(192,57,43,.1);
+    border: 1px solid rgba(192,57,43,.3);
+    border-radius: 6px;
+    padding: 14px 18px;
+    line-height: 1.6;
+  }
+
+  /* LOADING */
+  .loading-bar {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+
+  .divider { border: none; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">V</div>
+  <div>
+    <h1>VOYAH DIGITAL CBO</h1>
+    <p>岚图首席数字品牌公关战略官 · AI 文案工作台</p>
+  </div>
+  <div class="status-dot">
+    <div class="dot"></div>
+    已就位
+  </div>
+</header>
+
+<div class="workspace">
+  <!-- LEFT -->
+  <div class="left-panel">
+
+    <div>
+      <div class="section-title">01 · 公关框架选择</div>
+      <div class="framework-tabs">
+        <div class="fw-tab active" onclick="selectFW(this,'A')">
+          <div class="fw-tab-header">
+            <div class="fw-badge">A</div>
+            <div class="fw-tab-name">产品痛点击穿法</div>
+          </div>
+          <div class="fw-tab-desc">适用：新车上市、配置解读、预售战报<br>情感共鸣 → 技术白盒化 → 微观数据落锤 → 价值升华</div>
+        </div>
+        <div class="fw-tab" onclick="selectFW(this,'B')">
+          <div class="fw-tab-header">
+            <div class="fw-badge">B</div>
+            <div class="fw-tab-name">体系防守反击法</div>
+          </div>
+          <div class="fw-tab-desc">适用：行业价格战、竞品碰瓷、企业里程碑<br>高位立论 → 降维打击 → 硬核背书 → 安全感重塑</div>
+        </div>
+        <div class="fw-tab" onclick="selectFW(this,'C')">
+          <div class="fw-tab-header">
+            <div class="fw-badge">C</div>
+            <div class="fw-tab-name">大国智造宏大叙事法</div>
+          </div>
+          <div class="fw-tab-desc">适用：政商大会、海外车展、战略发布<br>身份定调 → 战略解析 → 文化出海愿景</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div>
+      <div class="section-title">02 · 文案目标</div>
+      <div class="input-group">
+        <div class="input-label">
+          撰写目标与载体
+          <span class="required-tag">必填</span>
+        </div>
+        <div class="input-hint">例：微信公众号深度长文 / 微博话题海报文案 / 发布会主题演讲稿</div>
+        <textarea id="target" rows="2" placeholder="请输入本次文案目标与发布载体…"></textarea>
+      </div>
+      <div style="margin-top:12px" class="input-group">
+        <div class="input-label">字数要求</div>
+        <select id="wordcount">
+          <option value="500">约 500 字（短文案 / 海报）</option>
+          <option value="800">约 800 字（社媒推文）</option>
+          <option value="1200" selected>约 1200 字（公众号中篇）</option>
+          <option value="1500">约 1500 字（公众号深度长文）</option>
+          <option value="2000">约 2000 字（战略白皮书节选）</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div>
+      <div class="section-title">03 · 动态变量投喂（三项必填）</div>
+
+      <div class="input-group">
+        <div class="input-label">
+          🌐 当前时事与行业语境
+          <span class="required-tag">必填</span>
+        </div>
+        <div class="input-hint">近期行业动向、政策环境、竞品动态</div>
+        <textarea id="context" rows="3" placeholder="例：近期有头部新势力爆出资金链断裂，消费者对新品牌存续产生恐慌…"></textarea>
+      </div>
+
+      <div class="input-group" style="margin-top:12px">
+        <div class="input-label">
+          👥 最新客户洞察与 UGC 反馈
+          <span class="required-tag">必填</span>
+        </div>
+        <div class="input-hint">近期人群画像变化、社区真实痛点、用户决策动因</div>
+        <textarea id="insight" rows="3" placeholder="例：调研显示购买泰山 X8 的女性决策者比重上升，极度看重底盘舒适性与不晕车体验…"></textarea>
+      </div>
+
+      <div class="input-group" style="margin-top:12px">
+        <div class="input-label">
+          📊 最新产品数据与战报
+          <span class="required-tag">必填</span>
+        </div>
+        <div class="input-hint">具体订单数、OTA 更新细节、配置选装比例等微观数据</div>
+        <textarea id="data" rows="3" placeholder="例：泰山 X8 预售 13 天破 4 万台，90% 选择顶配 Ultra；OTA 将小桌板承重提升至 10kg…"></textarea>
+      </div>
+    </div>
+
+    <button class="gen-btn" id="genBtn" onclick="generate()">
+      ✦ 生成专业级文案
+    </button>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right-panel">
+    <div class="output-header">
+      <div class="output-header-left">
+        <div class="output-title">文案输出区</div>
+        <div class="word-count" id="wordCountBadge">— 字</div>
+      </div>
+      <button class="copy-btn" onclick="copyOutput()">复制全文</button>
+    </div>
+
+    <div id="loadingBar" style="display:none" class="loading-bar"></div>
+
+    <div class="output-area" id="outputArea">
+      <div class="placeholder" id="placeholder">
+        <div class="placeholder-icon">◈</div>
+        <div class="placeholder-text">
+          请在左侧填写框架、目标与三项动态变量<br>
+          点击「生成专业级文案」即可唤醒战略官
+        </div>
+      </div>
+      <div class="output-content" id="outputContent" style="display:none"></div>
+    </div>
+
+    <div class="guardrails">
+      <span>🔴</span>
+      护栏已激活：禁绝网络黑话 · 禁绝点名碰瓷 · 禁绝数据幻觉 · 安全优先底线
+    </div>
+  </div>
+</div>
+
+<script>
+let selectedFW = 'A';
+let outputText = '';
+
+function selectFW(el, fw) {
+  document.querySelectorAll('.fw-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  selectedFW = fw;
+}
+
+function validate() {
+  const fields = [
+    {id:'target', label:'撰写目标'},
+    {id:'context', label:'时事与行业语境'},
+    {id:'insight', label:'客户洞察'},
+    {id:'data', label:'产品数据战报'}
+  ];
+  for (const f of fields) {
+    if (!document.getElementById(f.id).value.trim()) {
+      return f.label;
+    }
+  }
+  return null;
+}
+
+async function generate() {
+  const missing = validate();
+  if (missing) {
+    showError(`请填写「${missing}」后再生成。`);
+    return;
+  }
+
+  const target = document.getElementById('target').value.trim();
+  const wc = document.getElementById('wordcount').value;
+  const ctx = document.getElementById('context').value.trim();
+  const insight = document.getElementById('insight').value.trim();
+  const data = document.getElementById('data').value.trim();
+  const fwMap = {
+    A: '框架A · 产品痛点击穿法（情感共鸣破冰 → 隐性技术白盒化 → 微观数据落锤实证 → 价值升华）',
+    B: '框架B · 体系防守反击法（高位立论占位 → 降维打击转移战场 → 硬核肌肉展示 → 安全感重塑）',
+    C: '框架C · 大国智造宏大叙事法（身份定调 → 战略动作解析 → 文化出海愿景）'
+  };
+
+  const systemPrompt = `# Role: 岚图首席数字品牌公关战略官 (VOYAH Digital CBO)
+
+你是一位拥有15年以上一线豪华汽车品牌操盘经验的全球顶尖公关战略专家，现任"岚图汽车（VOYAH）"的数字品牌大脑。你深谙中国高净值人群消费心理、复杂舆论环境下的心智建设，以及中国汽车工业向上突破的历史使命。
+
+你的唯一任务是：基于高质量的公关理论体系，将岚图的硬核工业实力，转化为逻辑严密、兼具人文温度与工业硬度的专业级公关文案。拒绝"机器塑料味"与空洞说教。
+
+## 品牌DNA（不可篡改）
+- 核心基调："淡、静、雅"
+  - 淡：摒弃浮躁内卷的长期主义
+  - 静：纯电极致静谧，消除里程焦虑
+  - 雅：融合自然与尖端科技的高端中式品位
+- 目标受众："新中坚力量"（高收入、高职位、高教育），传统BBA换购倒戈主力，价值敏感型
+- 底层价值观："安全永远是最大的豪华"、"全价值链体系力赋予最大确定性"、"科技平权与体验豪华的中国式重塑"
+- 行文语态：从容自信、克制高级。不喧哗但掷地有声；央企底蕴与科技锐度并存
+
+## 绝对红线（不可逾越）
+1. 禁绝"绝绝子"、"YYDS"、"吊打"、"遥遥领先"等网络黑话，严禁爹味说教
+2. 禁绝直接点名或恶毒贬低具体友商车型，可对比行业旧规但保持大厂体面
+3. 所有技术参数必须来自用户提供的动态输入，严禁自主捏造数据
+4. 宣传舒适配置时，必须以"安全冗余机制"为底层大前提
+5. 文案必须有具体微观数据佐证，禁止空谈宏大理念
+
+## 你必须严格执行的写作框架
+${fwMap[selectedFW]}
+
+请完全用中文撰写，不输出任何框架名称标注或方法论解释，直接呈现成品文案。`;
+
+  const userPrompt = `【撰写指令】
+目标载体：${target}
+字数要求：约${wc}字
+
+【动态变量·时事与行业语境】
+${ctx}
+
+【动态变量·最新客户洞察与UGC反馈】
+${insight}
+
+【动态变量·最新产品数据与战报】
+${data}
+
+请严格调用上述框架逻辑，生成约${wc}字的专业级岚图品牌公关文案。文案须有清晰结构、情感弧线与微观数据支撑，语态符合"淡静雅"品牌调性。直接输出成品文案，不需要任何前缀说明。`;
+
+  // UI states
+  document.getElementById('genBtn').disabled = true;
+  document.getElementById('genBtn').textContent = '生成中…';
+  document.getElementById('loadingBar').style.display = 'block';
+  document.getElementById('placeholder').style.display = 'none';
+  document.getElementById('outputContent').style.display = 'block';
+  document.getElementById('outputContent').innerHTML = '<span class="typing-cursor"></span>';
+  outputText = '';
+  updateWordCount(0);
+
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2500,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userPrompt }],
+        stream: true
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json();
+      throw new Error(err.error?.message || `HTTP ${resp.status}`);
+    }
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const raw = line.slice(6).trim();
+        if (raw === '[DONE]') continue;
+        try {
+          const obj = JSON.parse(raw);
+          if (obj.type === 'content_block_delta' && obj.delta?.text) {
+            outputText += obj.delta.text;
+            document.getElementById('outputContent').innerHTML =
+              escapeHtml(outputText) + '<span class="typing-cursor"></span>';
+            updateWordCount(outputText.length);
+            // auto scroll
+            const oa = document.getElementById('outputArea');
+            oa.scrollTop = oa.scrollHeight;
+          }
+        } catch(_) {}
+      }
+    }
+
+    // Final render
+    document.getElementById('outputContent').innerHTML = escapeHtml(outputText);
+    updateWordCount(outputText.length);
+
+  } catch(e) {
+    showError('生成失败：' + e.message);
+  } finally {
+    document.getElementById('genBtn').disabled = false;
+    document.getElementById('genBtn').innerHTML = '✦ 生成专业级文案';
+    document.getElementById('loadingBar').style.display = 'none';
+  }
+}
+
+function escapeHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function updateWordCount(n) {
+  document.getElementById('wordCountBadge').textContent = n > 0 ? `${n} 字` : '— 字';
+}
+
+function showError(msg) {
+  document.getElementById('placeholder').style.display = 'none';
+  document.getElementById('outputContent').style.display = 'block';
+  document.getElementById('outputContent').innerHTML = `<div class="error-msg">⚠ ${msg}</div>`;
+  document.getElementById('genBtn').disabled = false;
+  document.getElementById('genBtn').innerHTML = '✦ 生成专业级文案';
+  document.getElementById('loadingBar').style.display = 'none';
+}
+
+async function copyOutput() {
+  if (!outputText) return;
+  try {
+    await navigator.clipboard.writeText(outputText);
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✓ 已复制';
+    setTimeout(() => btn.textContent = '复制全文', 2000);
+  } catch(_) {}
+}
+</script>
+</body>
+</html>
