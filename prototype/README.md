@@ -58,9 +58,13 @@ cp deploy/env.example .env   # optional: TABLEAI_API_KEY (admin)
 
 See [../docs/DEPLOY-DOCKER.md](../docs/DEPLOY-DOCKER.md).
 
-Local API + Vite dev:
+Local API + Vite dev (API on **8787** — avoid macOS port 8080 conflicts):
 
 ```bash
-cd ../server && npm install && npm run dev
-cd prototype && npm run dev   # proxies /api → :8080
+# from repo root — one command
+./scripts/dev-all.sh
+
+# or two terminals
+./scripts/dev-api.sh          # API :8787
+cd prototype && npm run dev   # Vite proxies /api → :8787
 ```

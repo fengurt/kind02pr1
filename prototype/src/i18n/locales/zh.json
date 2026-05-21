@@ -292,14 +292,15 @@
     "openSettings": "TableAI API 配置",
     "keyConfigured": "已配置 API Key",
     "keyMissing": "请配置 API Key",
+    "apiUnreachableTitle": "后端 API 未就绪（端口或代理配置有误）",
     "frameworkSection": "叙事框架",
-    "inputsSection": "动态变量投喂",
-    "required": "必填",
+    "tryLuck": "试试运气",
+    "inputsSection": "动态变量",
     "generate": "生成品牌文案",
     "generating": "生成中…",
     "stop": "停止",
     "outputTitle": "成稿输出",
-    "outputEmpty": "选择框架、填齐动态变量、配置 TableAI API Key 后点击生成。",
+    "outputEmpty": "填写变量或点「试试运气」，配置 TableAI API Key 后生成。",
     "loadingHint": "战略官正在按所选框架与变量撰写…",
     "charCount": "{{count}} 字",
     "copy": "复制",
@@ -338,11 +339,8 @@
       "data": "车型、配置、经核实的工程数据…"
     },
     "errors": {
-      "target": "请填写撰写目标。",
-      "context": "请填写时事语境。",
-      "insight": "请填写客户洞察。",
-      "data": "请填写产品战报。",
-      "apiKey": "请打开 TableAI API 配置并填入 Key（联系管理员获取）。"
+      "apiKey": "请打开 TableAI API 配置并填入 Key（联系管理员获取）。",
+      "apiUnreachable": "无法连接 KiND API，请检查 API 端口与 Vite 代理后运行 ./scripts/check-stack.sh"
     },
     "settings": {
       "title": "TableAI API",

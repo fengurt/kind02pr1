@@ -1,5 +1,8 @@
 .env
 .env.local
+.env.*
+!.env.example
+!deploy/env.example
 data/
 *.sqlite
 *.sqlite-wal
@@ -9,4 +12,5 @@ server/dist/
 server/data/
 prototype/node_modules/
 prototype/dist/
+prototype/.vite/
 .DS_Store

@@ -10,7 +10,7 @@ export function VoyahCboPage() {
     <>
       <Link
         to="/brands/voyah"
-        className="text-overline text-muted-foreground hover:text-accent transition-colors duration-500 mb-8 inline-block"
+        className="text-overline text-foreground hover:text-accent transition-colors duration-500 mb-8 inline-block font-medium"
       >
         ← {t('voyahCbo.backToHub')}
       </Link>

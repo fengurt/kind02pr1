@@ -5,15 +5,18 @@ Production stack: **Vite static UI** + **Node/Express API** + **SQLite** on a pe
 | Component | Path / port |
 |-----------|-------------|
 | Web UI | `http://localhost:8080` |
-| Health | `GET /api/health` |
+| Health | `GET /api/health` (`service`: `kind-prers`) |
 | CBO history | `GET/POST /api/voyah/cbo/generations` |
 | TableAI proxy | `POST /api/llm/chat/completions` |
 | SQLite file | `/data/kind-prers.sqlite` (Docker volume `kind-prers-data`) |
+
+Local dev port/proxy: [PORTS-AND-PROXY.md](./PORTS-AND-PROXY.md). AMD64 bare-metal/VPS: [DEPLOY-AMD-SERVER.md](./DEPLOY-AMD-SERVER.md).
 
 ## Requirements
 
 - Docker with `linux/amd64` support (Apple Silicon: builds via QEMU when `platform: linux/amd64` is set)
 - **TableAI API** credentials from your administrator (`TABLEAI_API_KEY`, `TABLEAI_BASE_URL`)
+- Ops note: TableAI upstream is the **n1n OpenAI-compatible gateway** (`https://api.n1n.ai/v1` by default). This is not shown in the UI.
 
 ## Quick start
 
@@ -60,11 +63,11 @@ Proxy route forwards `Authorization` from the client when no server key is set.
 ## Local dev (API + SQLite, no Docker)
 
 ```bash
-cd server && npm install && npm run dev
-# API: http://localhost:8080/api/health
+./scripts/dev-api.sh
+# API: http://127.0.0.1:8787/api/health (8787 avoids macOS 8080 port conflicts)
 
 cd prototype && npm run dev
-# Vite proxies /api → :8080 (see vite.config.ts)
+# Vite proxies /api → :8787 (see vite.config.ts)
 ```
 
 ## Scripts
@@ -72,6 +75,14 @@ cd prototype && npm run dev
 ```bash
 ./scripts/docker-up.sh    # compose up --build
 ./scripts/docker-down.sh  # compose down
+```
+
+## Smoke test (ops, key in `.env` only — never commit)
+
+```bash
+cp deploy/env.example .env
+# edit .env — set TABLEAI_API_KEY only
+node scripts/test-tableai-api.mjs
 ```
 
 ## Environment variables
@@ -82,7 +93,7 @@ cd prototype && npm run dev
 | `DATABASE_PATH` | `./data/kind-prers.sqlite` (local) / `/data/kind-prers.sqlite` (Docker) | SQLite file |
 | `STATIC_DIR` | `/app/public` | Built frontend assets |
 | `TABLEAI_API_KEY` | — | Server-side TableAI bearer token |
-| `TABLEAI_BASE_URL` | — | Upstream LLM gateway base URL (admin) |
-| `TABLEAI_MODEL_DEFAULT` | `claude-opus-4.6` | Primary model (not exposed in UI) |
-| `TABLEAI_MODEL_FALLBACK` | `chatgpt-5.5` | Fallback if primary fails |
+| `TABLEAI_BASE_URL` | `https://api.n1n.ai/v1` | n1n upstream base URL (admin / ops) |
+| `TABLEAI_MODEL_DEFAULT` | `claude-opus-4-6` | Primary model (n1n Model Plaza ID) |
+| `TABLEAI_MODEL_FALLBACK` | `gpt-5-chat-latest` | Fallback if primary fails (`gpt-5.5-*` may not support chat completions) |
 | `HOST_PORT` | `8080` | Host port mapping (compose only) |

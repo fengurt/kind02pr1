@@ -175,3 +175,67 @@ select {
   font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
   font-size: 20px;
 }
+
+/* 岚图品牌发声工作台 — high-contrast panels & form copy */
+.cbo-workbench {
+  color: var(--color-foreground);
+}
+
+.cbo-workbench .cbo-panel {
+  background: #ffffff;
+  border-color: var(--color-border-strong);
+}
+
+.cbo-workbench .cbo-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-foreground);
+  line-height: 1.4;
+}
+
+.cbo-workbench .cbo-hint {
+  font-size: 0.875rem;
+  color: var(--color-muted-foreground);
+  line-height: 1.5;
+}
+
+.cbo-workbench .cbo-input {
+  background: #ffffff;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-foreground);
+}
+
+.cbo-workbench .cbo-input::placeholder {
+  color: #5c5854;
+}
+
+.cbo-workbench .cbo-fw-btn {
+  color: var(--color-foreground);
+  background: #ffffff;
+  border-color: rgb(20 20 20 / 0.25);
+}
+
+.cbo-workbench .cbo-fw-btn[data-active='true'] {
+  background: #fff9eb;
+  border-color: var(--color-accent);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.cbo-workbench .cbo-fw-btn[data-active='true'] .cbo-fw-title {
+  font-weight: 700;
+}
+
+.cbo-workbench .cbo-output-body {
+  color: var(--color-foreground);
+  background: #ffffff;
+}
+
+.cbo-workbench .cbo-output-draft {
+  color: var(--color-foreground);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.cbo-workbench .cbo-empty {
+  color: var(--color-muted-foreground);
+}

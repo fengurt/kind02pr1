@@ -1,14 +1,12 @@
 import { Router } from 'express'
 import {
   getTableAiModels,
+  resolveTableAiBaseUrl,
   shouldTryFallbackModel,
-  TABLEAI_MODEL_DEFAULT,
-  TABLEAI_MODEL_FALLBACK,
 } from '../config/tableai.js'
 
-function resolveLlmUpstream(): string | null {
-  const base = (process.env.TABLEAI_BASE_URL ?? process.env.LLM_BASE_URL ?? '').trim()
-  if (!base) return null
+function resolveLlmUpstream(): string {
+  const base = resolveTableAiBaseUrl()
   return `${base.replace(/\/$/, '')}/chat/completions`
 }
 
@@ -61,13 +59,6 @@ export function llmProxyRouter(): Router {
     }
 
     const upstream = resolveLlmUpstream()
-    if (!upstream) {
-      res.status(503).json({
-        error: { message: 'TableAI gateway not configured. Contact your administrator.' },
-      })
-      return
-    }
-
     const clientBody = (req.body ?? {}) as Record<string, unknown>
     const { primary, fallback } = getTableAiModels()
     const wantsStream = Boolean(clientBody.stream)

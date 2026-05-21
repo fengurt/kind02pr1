@@ -9,6 +9,28 @@ export type StreamChatOptions = {
   signal?: AbortSignal
 }
 
+async function readApiError(resp: Response): Promise<string> {
+  const status = resp.status
+  const text = await resp.text()
+  try {
+    const json = JSON.parse(text) as { error?: { message?: string }; message?: string }
+    const msg = json.error?.message ?? json.message
+    if (msg) return msg
+  } catch {
+    /* not JSON */
+  }
+  if (status === 400 && (text.includes('Bad Request') || text.includes('<html'))) {
+    return (
+      'HTTP 400 — /api 未连到 KiND API 服务。请先运行: cd server && PORT=8787 npm run dev ' +
+      '(本机 8080 常被其他程序占用，开发默认用 8787)'
+    )
+  }
+  if (status === 404) {
+    return 'HTTP 404 — API 未启动或代理地址错误，请确认 server 在 :8787 运行'
+  }
+  return text.slice(0, 300) || `HTTP ${status}`
+}
+
 export async function streamTableAiChat({
   settings,
   system,
@@ -39,14 +61,7 @@ export async function streamTableAiChat({
   })
 
   if (!resp.ok) {
-    let message = `HTTP ${resp.status}`
-    try {
-      const err = (await resp.json()) as { error?: { message?: string } }
-      message = err.error?.message ?? message
-    } catch {
-      /* ignore */
-    }
-    throw new Error(message)
+    throw new Error(await readApiError(resp))
   }
 
   if (!resp.body) {
